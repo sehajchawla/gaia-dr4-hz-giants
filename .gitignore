@@ -1,0 +1,12 @@
+data/bl_wlodarczyk2020.tsv
+__pycache__/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/draft.*
+paper/msNotes.bib

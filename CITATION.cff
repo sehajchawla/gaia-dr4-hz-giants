@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or catalog, please cite the paper: Chawla, S. H., Habitable-zone Giant Planets with True Masses from Gaia DR4: Targets for Exomoon and Trojan Searches."
+title: "Code and catalog for: Habitable-zone Giant Planets with True Masses from Gaia DR4: Targets for Exomoon and Trojan Searches"
+version: v1.0.0
+license: MIT
+repository-code: "https://github.com/sehajchawla/gaia-dr4-hz-giants"
+authors:
+  - family-names: Chawla
+    given-names: Sehaj Hitesh
+    affiliation: "Independent Researcher, Chicago, IL, USA"
+    orcid: "https://orcid.org/0009-0009-6806-8566"
+keywords:
+  - exoplanets
+  - exomoons
+  - Trojan planets
+  - habitable zone
+  - astrometry
+  - Gaia DR4
+preferred-citation:
+  type: article
+  title: "Habitable-zone Giant Planets with True Masses from Gaia DR4: Targets for Exomoon and Trojan Searches"
+  authors:
+    - family-names: Chawla
+      given-names: Sehaj Hitesh
+      orcid: "https://orcid.org/0009-0009-6806-8566"
+  year: 2026
+  notes: "Submitted; identifier to be added once posted."

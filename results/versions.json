@@ -1,0 +1,11 @@
+{
+ "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "pandas": "3.0.5",
+ "scipy": "1.18.1",
+ "rebound": "5.2.5",
+ "astropy": "8.0.3",
+ "matplotlib": "3.11.2"
+}

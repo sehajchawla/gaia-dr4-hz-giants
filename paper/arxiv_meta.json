@@ -1,0 +1,867 @@
+{
+ "1007.4500": {
+  "title": "Limits on the Orbits and Masses of Moons around Currently-Known Transiting Exoplanets",
+  "authors": [
+   "Carsten Weidner",
+   "Keith Horne"
+  ],
+  "n_authors": 2,
+  "year": "2010",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/201014955"
+ },
+ "1209.5323": {
+  "title": "Exomoon habitability constrained by illumination and tidal heating",
+  "authors": [
+   "Ren\u00e9 Heller",
+   "Rory Barnes"
+  ],
+  "n_authors": 2,
+  "year": "2012",
+  "journal_ref": "Astrobiology, Vol. 13, Issue 1, pp. 18-46, January 2013",
+  "doi": "10.1089/ast.2012.0859"
+ },
+ "1209.0050": {
+  "title": "Exomoon habitability constrained by energy flux and orbital stability",
+  "authors": [
+   "Ren\u00e9 Heller"
+  ],
+  "n_authors": 1,
+  "year": "2012",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/201220003"
+ },
+ "1404.5292": {
+  "title": "Habitable Zones Around Main-Sequence Stars: Dependence on Planetary Mass",
+  "authors": [
+   "Ravi kumar Kopparapu",
+   "Ramses M. Ramirez",
+   "James SchottelKotte",
+   "James F. Kasting"
+  ],
+  "n_authors": 6,
+  "year": "2014",
+  "journal_ref": null,
+  "doi": "10.1088/2041-8205/787/2/L29"
+ },
+ "1702.07314": {
+  "title": "The Equilibrium Temperature of Planets in Elliptical Orbits",
+  "authors": [
+   "Abel M\u00e9ndez",
+   "Edgard G. Rivera-Valent\u00edn"
+  ],
+  "n_authors": 2,
+  "year": "2017",
+  "journal_ref": "ApJL, 837, L1 (2017)",
+  "doi": "10.3847/2041-8213/aa5f13"
+ },
+ "2210.02484": {
+  "title": "A Catalog of Habitable Zone Exoplanets",
+  "authors": [
+   "Michelle L. Hill",
+   "Kimberly Bott",
+   "Paul A. Dalba",
+   "Tara Fetherolf"
+  ],
+  "n_authors": 8,
+  "year": "2022",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1408.6164": {
+  "title": "Formation, Habitability, and Detection of Extrasolar Moons",
+  "authors": [
+   "Ren\u00e9 Heller",
+   "Darren Williams",
+   "David Kipping",
+   "Mary Anne Limbach"
+  ],
+  "n_authors": 12,
+  "year": "2014",
+  "journal_ref": "Astrobiology, 2014, Volume 14, Issue 9",
+  "doi": "10.1089/ast.2014.1147"
+ },
+ "astro-ph/0205035": {
+  "title": "Stability of Satellites Around Close-in Extrasolar Giant Planets",
+  "authors": [
+   "Jason W. Barnes",
+   "D. P. O'Brien"
+  ],
+  "n_authors": 2,
+  "year": "2002",
+  "journal_ref": "Astrophys.J. 575 (2002) 1087-1093",
+  "doi": "10.1086/341477"
+ },
+ "2612.06191": {
+  "title": "Gaia Data Release 4. Content and Properties",
+  "authors": [
+   " Gaia Collaboration",
+   "A. G. A. Brown",
+   "A. Vallenari",
+   "J. Sahlmann"
+  ],
+  "n_authors": 471,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2612.27324": {
+  "title": "Wrong Period Detections in Gaia DR4 Astrometric Time Series: Anticipating Scanning-Law Aliases in Periodogram Searches for Astrometric Companions",
+  "authors": [
+   "Victor Ramirez Delgado",
+   "Megan Bedell",
+   "Andrew R. Casey",
+   "Daniel A. Yahalomi"
+  ],
+  "n_authors": 6,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1804.09374": {
+  "title": "Gaia Data Release 2: first stellar parameters from Apsis",
+  "authors": [
+   "Rene Andrae",
+   "Morgan Fouesneau",
+   "Orlagh Creevey",
+   "Christophe Ordenovic"
+  ],
+  "n_authors": 16,
+  "year": "2018",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/201732516"
+ },
+ "1603.00776": {
+  "title": "The Search for Extraterrestrial Intelligence in Earth's Solar Transit Zone",
+  "authors": [
+   "Ren\u00e9 Heller",
+   "Ralph E. Pudritz"
+  ],
+  "n_authors": 2,
+  "year": "2016",
+  "journal_ref": null,
+  "doi": "10.1089/ast.2015.1358"
+ },
+ "1504.01668": {
+  "title": "Conditions for water ice lines and Mars-mass exomoons around accreting super-Jovian planets at 1 - 20 AU from Sun-like stars",
+  "authors": [
+   "Ren\u00e9 Heller",
+   "Ralph E. Pudritz"
+  ],
+  "n_authors": 2,
+  "year": "2015",
+  "journal_ref": "A&A 578, A19 (2015)",
+  "doi": "10.1051/0004-6361/201425487"
+ },
+ "2612.20585": {
+  "title": "Gaia Exoplanet Orbits, Demographics, and Evolution Survey (GEODES). II. Nature, Nurture, and the Orbital Eccentricities of Super-Jupiters from DR4 Epoch Astrometry",
+  "authors": [
+   "Brendan P. Bowler",
+   "Erik A. Petigura",
+   "Marvin Morgan",
+   "Judah Van Zandt"
+  ],
+  "n_authors": 13,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1301.6674": {
+  "title": "Habitable Zones Around Main-Sequence Stars: New Estimates",
+  "authors": [
+   "Ravi kumar Kopparapu",
+   "Ramses Ramirez",
+   "James F. Kasting",
+   "Vincent Eymet"
+  ],
+  "n_authors": 10,
+  "year": "2013",
+  "journal_ref": null,
+  "doi": "10.1088/0004-637X/765/2/131"
+ },
+ "1805.03370": {
+  "title": "Exploring Kepler Giant Planets in the Habitable Zone",
+  "authors": [
+   "Michelle L. Hill",
+   "Stephen R. Kane",
+   "Eduardo Seperuelo Duarte",
+   "Ravi K. Kopparapu"
+  ],
+  "n_authors": 6,
+  "year": "2018",
+  "journal_ref": "2018, The Astrophysical Journal, 860, 1",
+  "doi": "10.3847/1538-4357/aac384"
+ },
+ "2107.07936": {
+  "title": "Past, Present and Future Stars that can see Earth as a Transiting Exoplanet",
+  "authors": [
+   "L. Kaltenegger",
+   "J. K. Faherty"
+  ],
+  "n_authors": 2,
+  "year": "2021",
+  "journal_ref": null,
+  "doi": "10.1038/s41586-021-03596-y"
+ },
+ "2612.02820": {
+  "title": "Gaia Data Release 4: Astrometric orbit determination for exoplanet discovery",
+  "authors": [
+   "J. Sahlmann",
+   "J. -B. Delisle",
+   "B. Holl",
+   "D. S\u00e9gransan"
+  ],
+  "n_authors": 24,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2612.15775": {
+  "title": "Gaia Data Release 4: The Exoplanet Candidate Catalogue",
+  "authors": [
+   " Gaia Collaboration",
+   "A. Sozzetti",
+   "M. Pinamonti",
+   "U. Abbas"
+  ],
+  "n_authors": 451,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2612.06171": {
+  "title": "Gaia Data Release 4 : Exploring the brown-dwarf desert and the architectures of multiple systems from stellar companions down to giant planets",
+  "authors": [
+   " Gaia Collaboration",
+   "D. S\u00e9gransan",
+   "J. -B. Delisle",
+   "J. Sahlmann"
+  ],
+  "n_authors": 453,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/202663"
+ },
+ "2212.11971": {
+  "title": "Gaia Data Release 3: Gaia scan-angle dependent signals and spurious periods",
+  "authors": [
+   "B. Holl",
+   "C. Fabricius",
+   "J. Portell",
+   "L. Lindegren"
+  ],
+  "n_authors": 26,
+  "year": "2022",
+  "journal_ref": "A&A 674, A25 (2023)",
+  "doi": "10.1051/0004-6361/202245353"
+ },
+ "astro-ph/0204091": {
+  "title": "Extrasolar Trojans: The Viability and Detectability of Planets in the 1:1 Resonance",
+  "authors": [
+   "Gregory Laughlin",
+   "John Chambers"
+  ],
+  "n_authors": 2,
+  "year": "2002",
+  "journal_ref": null,
+  "doi": "10.1086/341173"
+ },
+ "2601.20002": {
+  "title": "Exomoons and Exorings with the Habitable Worlds Observatory II: Finding Endor with Lunar Eclipses",
+  "authors": [
+   "Mary Anne Limbach",
+   "Beck Dacus",
+   "Brooke Kotten",
+   "Elizabeth Lane"
+  ],
+  "n_authors": 9,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2606.28523": {
+  "title": "A Scalable Path to Astrometric Exomoon Discoveries with the Nautilus Space Observatory",
+  "authors": [
+   "Kevin Wagner",
+   "Sumin Seung",
+   "D\u00e1niel Apai",
+   "Enrico Biancalani"
+  ],
+  "n_authors": 16,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2206.06138": {
+  "title": "Gaia Data Release 3: Analysis of the Gaia BP/RP spectra using the General Stellar Parameterizer from Photometry",
+  "authors": [
+   "R. Andrae",
+   "M. Fouesneau",
+   "R. Sordo",
+   "C. A. L. Bailer-Jones"
+  ],
+  "n_authors": 83,
+  "year": "2022",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/202243462"
+ },
+ "2206.05864": {
+  "title": "Gaia Data Release 3: Astrophysical parameters inference system (Apsis) I -- methods and content overview",
+  "authors": [
+   "O. L. Creevey",
+   "R. Sordo",
+   "F. Pailler",
+   "Y. Fr\u00e9mat"
+  ],
+  "n_authors": 89,
+  "year": "2022",
+  "journal_ref": "A&A 674, A26 (2023)",
+  "doi": "10.1051/0004-6361/202243688"
+ },
+ "1703.02447": {
+  "title": "The Effect of Multiple Heat Sources on Exomoon Habitable Zones",
+  "authors": [
+   "Vera Dobos",
+   "Ren\u00e9 Heller",
+   "Edwin L. Turner"
+  ],
+  "n_authors": 3,
+  "year": "2017",
+  "journal_ref": "A&A 601, A91 (2017)",
+  "doi": "10.1051/0004-6361/201730541"
+ },
+ "1709.03491": {
+  "title": "The Breakthrough Listen Search for Intelligent Life: 1.1-1.9 GHz observations of 692 Nearby Stars",
+  "authors": [
+   "J. Emilio Enriquez",
+   "Andrew Siemion",
+   "Griffin Foster",
+   "Vishal Gajjar"
+  ],
+  "n_authors": 13,
+  "year": "2017",
+  "journal_ref": null,
+  "doi": "10.3847/1538-4357/aa8d1b"
+ },
+ "astro-ph/0204228": {
+  "title": "Stability and eccentricity of periodic orbit for two planets in a 1:1 resonance",
+  "authors": [
+   "Michael Nauenberg"
+  ],
+  "n_authors": 1,
+  "year": "2002",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2410.05654": {
+  "title": "Gaia-4b and 5b: Radial Velocity Confirmation of Gaia Astrometric Orbital Solutions Reveal a Massive Planet and a Brown Dwarf Orbiting Low-mass Stars",
+  "authors": [
+   "Gudmundur Stefansson",
+   "Suvrath Mahadevan",
+   "Joshua Winn",
+   "Marcus Marcussen"
+  ],
+  "n_authors": 34,
+  "year": "2024",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2510.23792": {
+  "title": "The Dynamical Environment within the Habitable Zone of the Gaia-4 and Gaia-5 Planetary Systems",
+  "authors": [
+   "Stephen R. Kane"
+  ],
+  "n_authors": 1,
+  "year": "2025",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1608.00620": {
+  "title": "A Catalog of Kepler Habitable Zone Exoplanet Candidates",
+  "authors": [
+   "Stephen R. Kane",
+   "Michelle L. Hill",
+   "James F. Kasting",
+   "Ravi Kumar Kopparapu"
+  ],
+  "n_authors": 14,
+  "year": "2016",
+  "journal_ref": null,
+  "doi": "10.3847/0004-637X/830/1/1"
+ },
+ "1110.4876": {
+  "title": "REBOUND: An open-source multi-purpose N-body code for collisional dynamics",
+  "authors": [
+   "Hanno Rein",
+   "Shang-Fei Liu"
+  ],
+  "n_authors": 2,
+  "year": "2011",
+  "journal_ref": "Astronomy and Astrophysics Volume 537 (2012)",
+  "doi": "10.1051/0004-6361/201118085"
+ },
+ "2402.15168": {
+  "title": "Trojan Exoplanets",
+  "authors": [
+   "Philippe Robutel",
+   "Adrien Leleu"
+  ],
+  "n_authors": 2,
+  "year": "2024",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2204.11614": {
+  "title": "A target list for searching for habitable exomoons",
+  "authors": [
+   "Vera Dobos",
+   "Andr\u00e1s Haris",
+   "Inga E. E. Kamp",
+   "Floris F. S. van der Tak"
+  ],
+  "n_authors": 4,
+  "year": "2022",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stac1180"
+ },
+ "2511.03625": {
+  "title": "Tidally Torn: Why the Most Common Stars May Lack Large, Habitable-Zone Moons",
+  "authors": [
+   "Shaan D. Patel",
+   "Billy Quarles",
+   "Nevin N. Weinberg",
+   "Manfred Cuntz"
+  ],
+  "n_authors": 4,
+  "year": "2025",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2206.05439": {
+  "title": "Gaia DR3 astrometric orbit determination with Markov Chain Monte Carlo and Genetic Algorithms. Systems with stellar, substellar, and planetary mass companions",
+  "authors": [
+   "B. Holl",
+   "A. Sozzetti",
+   "J. Sahlmann",
+   "P. Giacobbe"
+  ],
+  "n_authors": 11,
+  "year": "2022",
+  "journal_ref": "A&A 674, A10 (2023)",
+  "doi": "10.1051/0004-6361/202244161"
+ },
+ "1104.3092": {
+  "title": "Case Studies of Habitable Trojan Planets in the System of HD 23079",
+  "authors": [
+   "J. Eberle",
+   "M. Cuntz",
+   "B. Quarles",
+   "Z. E. Musielak"
+  ],
+  "n_authors": 4,
+  "year": "2011",
+  "journal_ref": null,
+  "doi": "10.1017/S1473550411000176"
+ },
+ "2609.07320": {
+  "title": "That's no moon: Exomoon survival and detection limitations",
+  "authors": [
+   "Alicia P\u00e9rez-Rodrigo",
+   "Isabel Rebollido"
+  ],
+  "n_authors": 2,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2509.13513": {
+  "title": "Astrometric Methods for Detecting Exomoons Orbiting Imaged Exoplanets: Prospects for Detecting Moons Orbiting a Giant Planet in $\u03b1$ Centauri A's Habitable Zone",
+  "authors": [
+   "Kevin Wagner",
+   "Ewan Douglas",
+   "Steve Ertel",
+   "Kyran Grattan"
+  ],
+  "n_authors": 8,
+  "year": "2025",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2206.05726": {
+  "title": "Gaia Data Release 3. Astrometric binary star processing",
+  "authors": [
+   "Jean-Louis Halbwachs",
+   "Dimitri Pourbaix",
+   "Fr\u00e9d\u00e9ric Arenou",
+   "Laurent Galluccio"
+  ],
+  "n_authors": 9,
+  "year": "2022",
+  "journal_ref": "A&A 674, A9 (2023)",
+  "doi": "10.1051/0004-6361/202243969"
+ },
+ "1301.3145": {
+  "title": "Planetary System Disruption by Galactic Perturbations to Wide Binary Stars",
+  "authors": [
+   "Nathan A. Kaib",
+   "Sean N. Raymond",
+   "Martin Duncan"
+  ],
+  "n_authors": 3,
+  "year": "2013",
+  "journal_ref": null,
+  "doi": "10.1038/nature11780"
+ },
+ "1804.09378": {
+  "title": "Gaia Data Release 2: Observational Hertzsprung-Russell diagrams",
+  "authors": [
+   " Gaia Collaboration",
+   "C. Babusiaux",
+   "F. van Leeuwen",
+   "M. A. Barstow"
+  ],
+  "n_authors": 453,
+  "year": "2018",
+  "journal_ref": "A&A 616, A10 (2018)",
+  "doi": "10.1051/0004-6361/201832843"
+ },
+ "2607.05193": {
+  "title": "Planetary-Mass Exosatellite Detected Around the Substellar Companion of a Star",
+  "authors": [
+   "Kevin Hoy",
+   "Alice Zurlo",
+   "Pablo A. Pe\u00f1a R.",
+   "Jana K\u00f6hler"
+  ],
+  "n_authors": 13,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": "10.1038/s41586-026-10751-w"
+ },
+ "2612.04623": {
+  "title": "Gaia DR4: Astrometric Binary Processing",
+  "authors": [
+   "F. Arenou",
+   "P. Panuzzo",
+   "N. Leclerc",
+   "J. -L. Halbwachs"
+  ],
+  "n_authors": 27,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2612.17811": {
+  "title": "An Imaging Benchmark for Gaia DR4 Recovery of Close Stellar Companions",
+  "authors": [
+   "Carl Ziegler",
+   "Christoph Baranec",
+   "Ma\u00efssa Salama",
+   "C\u00e9sar Brice\u00f1o"
+  ],
+  "n_authors": 5,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2101.05282": {
+  "title": "A million binaries from Gaia eDR3: sample selection and validation of Gaia parallax uncertainties",
+  "authors": [
+   "Kareem El-Badry",
+   "Hans-Walter Rix",
+   "Tyler M. Heintz"
+  ],
+  "n_authors": 3,
+  "year": "2021",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stab323"
+ },
+ "2205.09087": {
+  "title": "Three-dimensional extinction maps: Inverting inter-calibrated extinction catalogues",
+  "authors": [
+   "J. L. Vergely",
+   "R. Lallement",
+   "N. L. J. Cox"
+  ],
+  "n_authors": 3,
+  "year": "2022",
+  "journal_ref": "A&A 664, A174 (2022)",
+  "doi": "10.1051/0004-6361/202243319"
+ },
+ "1005.3084": {
+  "title": "Giant Planet Occurrence in the Stellar Mass-Metallicity Plane",
+  "authors": [
+   "John Asher Johnson",
+   "Kimberly M. Aller",
+   "Andrew W. Howard",
+   "Justin R. Crepp"
+  ],
+  "n_authors": 4,
+  "year": "2010",
+  "journal_ref": null,
+  "doi": "10.1086/655775"
+ },
+ "2612.13875": {
+  "title": "Storms are Brewing in Orion: multiple candidate exomoons transiting the super-Jupiter STORM 58",
+  "authors": [
+   "Andrew Vanderburg",
+   "Mary Anne Limbach",
+   "Yao Tang",
+   "Matson Garza"
+  ],
+  "n_authors": 24,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": "10.3847/2041-8213/aec1da"
+ },
+ "2612.04802": {
+  "title": "Gaia Data Release 4: The astrophysical parameters",
+  "authors": [
+   "O. L. Creevey",
+   "R. Andrae",
+   "N. Baudeau",
+   "I. Bellas-Velidis"
+  ],
+  "n_authors": 75,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2105.11584": {
+  "title": "The California Legacy Survey II. Occurrence of Giant Planets Beyond the Ice line",
+  "authors": [
+   "Benjamin J. Fulton",
+   "Lee J. Rosenthal",
+   "Lea A. Hirsch",
+   "Howard Isaacson"
+  ],
+  "n_authors": 23,
+  "year": "2021",
+  "journal_ref": null,
+  "doi": "10.3847/1538-4365/abfcc1"
+ },
+ "2001.05942": {
+  "title": "A public HARPS radial velocity database corrected for systematic errors",
+  "authors": [
+   "Trifon Trifonov",
+   "Lev Tal-Or",
+   "Mathias Zechmeister",
+   "Adrian Kaminski"
+  ],
+  "n_authors": 6,
+  "year": "2020",
+  "journal_ref": "A&A 636, A74 (2020)",
+  "doi": "10.1051/0004-6361/201936686"
+ },
+ "2611.15913": {
+  "title": "Swept by the Galactic Tide: How Galactic Tides and Stellar Encounters Drive the Evolution of Wide Binaries and Their Giant Planets",
+  "authors": [
+   "Vighnesh Nagpal",
+   "Tiger Lu",
+   "Malena Rice",
+   "Shaunak Modak"
+  ],
+  "n_authors": 8,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2612.28484": {
+  "title": "Gaia DR4 Giant-Planet Candidates Preferentially Orbit in the Same Sense as Their Wide Stellar Companions",
+  "authors": [
+   "Dwaipayan Dubey",
+   "Karan Molaverdikhani",
+   "Barbara Ercolano",
+   "Fabian Gr\u00fcbel"
+  ],
+  "n_authors": 4,
+  "year": "2026",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1307.4760": {
+  "title": "Habitability of Exomoons at the Hill or Tidal Locking Radius",
+  "authors": [
+   "Natalie R. Hinkel",
+   "Stephen R. Kane"
+  ],
+  "n_authors": 2,
+  "year": "2013",
+  "journal_ref": null,
+  "doi": "10.1088/0004-637X/774/1/27"
+ },
+ "2401.10333": {
+  "title": "A Reply to: Large Exomoons unlikely around Kepler-1625 b and Kepler-1708 b",
+  "authors": [
+   "David Kipping",
+   "Alex Teachey",
+   "Daniel A. Yahalomi",
+   "Ben Cassese"
+  ],
+  "n_authors": 10,
+  "year": "2024",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2312.03786": {
+  "title": "Large Exomoons unlikely around Kepler-1625 b and Kepler-1708 b",
+  "authors": [
+   "Ren\u00e9 Heller",
+   "Michael Hippke"
+  ],
+  "n_authors": 2,
+  "year": "2023",
+  "journal_ref": null,
+  "doi": "10.1038/s41550-023-02148-w"
+ },
+ "1904.10618": {
+  "title": "No Evidence for Lunar Transit in New Analysis of Hubble Space Telescope Observations of the Kepler-1625 System",
+  "authors": [
+   "Laura Kreidberg",
+   "Rodrigo Luger",
+   "Megan Bedell"
+  ],
+  "n_authors": 3,
+  "year": "2019",
+  "journal_ref": null,
+  "doi": "10.3847/2041-8213/ab20c8"
+ },
+ "2311.12438": {
+  "title": "Analysis of the public HARPS/ESO spectroscopic archive -- Ca II H&K time series for the HARPS radial velocity database",
+  "authors": [
+   "V. Perdelwitz",
+   "T. Trifonov",
+   "J. T. Teklu",
+   "K. R. Sreenivas"
+  ],
+  "n_authors": 5,
+  "year": "2023",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1702.08775": {
+  "title": "Detection of co-orbital planets by combining transit and radial-velocity measurements",
+  "authors": [
+   "Adrien Leleu",
+   "Philippe Robutel",
+   "Alexandre C M Correia",
+   "Jorge Lillo-Box"
+  ],
+  "n_authors": 4,
+  "year": "2017",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/201630073"
+ },
+ "astro-ph/0406573": {
+  "title": "SB9: The Ninth Catalogue of Spectroscopic Binary Orbits",
+  "authors": [
+   "D. Pourbaix",
+   "A. A. Tokovinin",
+   "A. H. Batten",
+   "F. C. Fekel"
+  ],
+  "n_authors": 9,
+  "year": "2004",
+  "journal_ref": "Astron.Astrophys. 424 (2004) 727-732",
+  "doi": "10.1051/0004-6361:20041213"
+ },
+ "2203.01627": {
+  "title": "Updated Gaia-2MASS 3D maps of Galactic interstellar dust",
+  "authors": [
+   "R. Lallement",
+   "J. -L. Vergely",
+   "C. Babusiaux",
+   "N. L. J. Cox"
+  ],
+  "n_authors": 4,
+  "year": "2022",
+  "journal_ref": "A&A 661, A147 (2022)",
+  "doi": "10.1051/0004-6361/202142846"
+ },
+ "1311.0292": {
+  "title": "Runaway greenhouse effect on exomoons due to irradiation from hot, young giant planets",
+  "authors": [
+   "Ren\u00e9 Heller",
+   "Rory Barnes"
+  ],
+  "n_authors": 2,
+  "year": "2013",
+  "journal_ref": null,
+  "doi": "10.1017/S1473550413000463"
+ },
+ "1710.01138": {
+  "title": "The TROY project: Searching for co-orbital bodies to known planets. I. Project goals and first results from archival radial velocity",
+  "authors": [
+   "J. Lillo-Box",
+   "D. Barrado",
+   "P. Figueira",
+   "A. Leleu"
+  ],
+  "n_authors": 8,
+  "year": "2017",
+  "journal_ref": "A&A 609, A96 (2018)",
+  "doi": "10.1051/0004-6361/201730652"
+ },
+ "astro-ph/0408079": {
+  "title": "Extrasolar Trojan Planets close to Habitable Zones",
+  "authors": [
+   "R. Dvorak",
+   "E. Pilat-Lohinger",
+   "R. Schwarz",
+   "F. Freistetter"
+  ],
+  "n_authors": 4,
+  "year": "2004",
+  "journal_ref": "Astron.Astrophys. 426 (2004) L37-L40",
+  "doi": "10.1051/0004-6361:200400075"
+ },
+ "1304.1157": {
+  "title": "On the Possibility of Habitable Moons in the System of HD 23079: Results from Orbital Stability Studies",
+  "authors": [
+   "M. Cuntz",
+   "B. Quarles",
+   "J. Eberle",
+   "A. Shukayr"
+  ],
+  "n_authors": 4,
+  "year": "2013",
+  "journal_ref": null,
+  "doi": "10.1017/pas.2013.011"
+ },
+ "astro-ph/9809315": {
+  "title": "Long-Term Stability of Planets in Binary Systems",
+  "authors": [
+   "Matthew Holman",
+   "Paul Wiegert"
+  ],
+  "n_authors": 2,
+  "year": "1998",
+  "journal_ref": "Astron.J.117:621-628,1999",
+  "doi": "10.1086/300695"
+ },
+ "2308.01295": {
+  "title": "A parsec-scale Galactic 3D dust map out to 1.25 kpc from the Sun",
+  "authors": [
+   "Gordian Edenhofer",
+   "Catherine Zucker",
+   "Philipp Frank",
+   "Andrew K. Saydjari"
+  ],
+  "n_authors": 7,
+  "year": "2023",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/202347628"
+ },
+ "1509.02276": {
+  "title": "Detectability of quasi-circular co-orbital planets. Application to the radial velocity technique",
+  "authors": [
+   "Adrien Leleu",
+   "Philippe Robutel",
+   "Alexandre C. M. Correia"
+  ],
+  "n_authors": 3,
+  "year": "2015",
+  "journal_ref": null,
+  "doi": "10.1051/0004-6361/201526175"
+ }
+}

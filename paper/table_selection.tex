@@ -1,0 +1,23 @@
+\begin{deluxetable}{lr}
+\tablecaption{Construction of the habitable-zone sample.\label{tab:selection}}
+\tablewidth{\columnwidth}
+\tablehead{\colhead{Selection step} & \colhead{Number}}
+\startdata
+Entries in \texttt{gaia\_exoplanet\_candidates} & 9{,}595 \\
+Unique sources & 9{,}581 \\
+\quad unflagged, with an orbit$^{a}$ & 6{,}958 \\
+\quad with a host mass & 6{,}955 \\
+\quad with $0.08<M_1<1.6\,M_\odot$ & 6{,}830 \\
+\quad with $p_{\rm planet}>0.5$ & 2{,}601 \\
+\quad with $p_{\rm OHZ}>0.5$ (HZ sample) & 440 \\
+\quad with $p_{\rm CHZ}>0.5$ & 324 \\
+\cutinhead{HZ sample by tier}
+A (gold sample) & 24 \\
+B (strict or $p_{\rm dark}>0.5$) & 166 \\
+C (other) & 242 \\
+D (flagged) & 8 \\
+\enddata
+\tablecomments{Each indented row is a subset of the row above. $^{a}$\texttt{Orbital} or \texttt{OrbitalAlternative}
+solution with positive $a_0$ and parallax, from the main or supplementary orbit table; entries flagged as rejected,
+spurious or binary in the catalog comments are removed.}
+\end{deluxetable}

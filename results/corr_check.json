@@ -1,0 +1,53 @@
+{
+ "orbital_bit8155_nan_positions": {
+  "[6, 9]": 104
+ },
+ "orbital_bit8167_nan_positions": {
+  "[7, 8]": 18
+ },
+ "orbital_median_abs_corr_omega_tP_lowe": 0.9976846,
+ "orbital_median_abs_corr_e_tP_lowe": 0.1263015,
+ "alt_n_tested": 114,
+ "alt_a0_error_ratio_median": 0.9999999980403877,
+ "alt_a0_error_ratio_p05_p95": [
+  0.9999998761846682,
+  1.0000007125376684
+ ],
+ "alt_a0_error_ratio_min_max": [
+  0.9999838043008807,
+  1183150211505.773
+ ],
+ "alt_n_within_1e-6": 107,
+ "alt_n_within_2e-5": 111,
+ "alt_n_efit": 111,
+ "alt_n_efit_within_2e-5": 111,
+ "alt_failures_all_efixed": true,
+ "alt_best_position": {
+  "a0": 12,
+  "omega": 13,
+  "Omega": 14,
+  "i": 15
+ },
+ "alt_best_position_mismatch": {
+  "a0": 0.011875560638890875,
+  "omega": 0.009412814745596108,
+  "Omega": 0.011759531994757398,
+  "i": 0.01056387670164178
+ },
+ "alt_pos9_pearson_vs_orbital_P": [
+  -0.03873789514671418,
+  -0.06200306413647304
+ ],
+ "alt_pos9_pearson_vs_orbital_e": [
+  0.9234100286707222,
+  0.9327560612795588
+ ],
+ "alt_pos10_pearson_vs_orbital_P": [
+  0.9150399798590672,
+  0.9556702583583523
+ ],
+ "alt_pos10_pearson_vs_orbital_e": [
+  -0.020454695484969407,
+  -0.022295285286550177
+ ]
+}
