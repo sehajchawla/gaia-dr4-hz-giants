@@ -1,0 +1,59 @@
+{
+ "n_hosts": 440,
+ "n_chance_10k": 0,
+ "n_chance_hosts_10k": 0,
+ "n_chance_20k": 0,
+ "n_hosts_10k_20k": 4,
+ "n_hosts_10k_20k_only": 3,
+ "far_only": [
+  "Gaia-ASOI-03565",
+  "Gaia-ASOI-05891",
+  "Gaia-ASOI-06683"
+ ],
+ "bright_neighbour_10as": [
+  {
+   "host": "Gaia-ASOI-03857",
+   "sep_arcsec": 3.4301441445985112,
+   "G": 9.134954,
+   "G_host": 9.263904,
+   "ruwe": 1.0034438,
+   "plx": 5.365728521295204,
+   "plx_host": 5.390477913783348,
+   "plx_ok": true,
+   "pm_ok": true
+  },
+  {
+   "host": "Gaia-ASOI-00996",
+   "sep_arcsec": 8.69057026244775,
+   "G": 9.402394,
+   "G_host": 9.81573,
+   "ruwe": 10.8368025,
+   "plx": 9.132121467947188,
+   "plx_host": 9.410451695586415,
+   "plx_ok": true,
+   "pm_ok": false
+  },
+  {
+   "host": "Gaia-ASOI-07038",
+   "sep_arcsec": 9.645107800456966,
+   "G": 7.2608485,
+   "G_host": 7.5457845,
+   "ruwe": 1.0478916,
+   "plx": 12.579846559969504,
+   "plx_host": 12.62672728968596,
+   "plx_ok": true,
+   "pm_ok": true
+  }
+ ],
+ "sense": {
+  "n_measured": 42,
+  "n_same": 30,
+  "p_binom": 0.007915897334896727
+ },
+ "zlk": {
+  "n_hosts": 87,
+  "n_tzlk_lt_age": 59,
+  "n_tzlk_lt_age_and_tgr": 24,
+  "median_tzlk_myr": 1106.8804358966659
+ }
+}

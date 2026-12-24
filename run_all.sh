@@ -1,7 +1,8 @@
 #!/bin/bash
 # Full, deterministic reproduction of every number, table and figure in the paper.
 # Inputs: data/ (downloaded once by `bash scripts/fetch.sh`). The copies used for the paper are committed, except the 66 MB
-# Breakthrough Listen catalog data/bl_wlodarczyk2020.tsv, which is fetched below if it is missing.
+# Breakthrough Listen catalog data/bl_wlodarczyk2020.tsv, which is fetched below if it is missing, and the DR4 epoch astrometry
+# (data/epoch_astrometry/, ~100 MB), which scripts/epoch_refit.py fetches on its first run.
 # Star names (data/catalog_names.csv) come from `python3 scripts/fetch_names.py`, run after the first analysis pass.
 set -euo pipefail; cd "$(dirname "$0")"
 PY="python3 -W ignore"
@@ -18,7 +19,12 @@ $PY scripts/archival_rv.py > /dev/null                   # archival HARPS RVs (P
 $PY scripts/wide_companions.py > /dev/null               # co-moving companions within 10,000 au (cone searches out to 20,000 au, fetched once)
 $PY scripts/trojan_nbody.py 10000 results/hz_targets.csv # Trojan N-body, 1e4 orbits (~10 min on 4 cores)
 $PY scripts/detectability.py > /dev/null                 # -> results/detectability.csv
-$PY scripts/nbody_extended.py all                        # multi-planet, 1e5-orbit and moon N-body checks
+$PY scripts/rv_plan.py > /dev/null                       # RV follow-up plan and RVS luminous-companion test
+$PY scripts/epoch_refit.py > /dev/null                   # refit of the DR4 epoch astrometry for P > 1400 d (epoch data fetched once)
+$PY scripts/alias_window.py > /dev/null                  # per-source spectral-window alias check
+$PY scripts/nbody_extended.py all                        # multi-planet, 1e5-orbit and moon N-body checks (~2.5 h on 4 cores)
+$PY scripts/nbody_extended.py moonsdist                  # moon loss-criterion comparison (~45 min on 4 cores)
+for k in 1 2; do $PY scripts/trojan_nbody.py 10000 results/hz_targets.csv $k; done   # Trojan starting-phase test (~3 min each)
 $PY scripts/sensitivity.py                               # variants incl. eccentricity modes -> results/sensitivity.csv
 for v in ecc_rvknown ecc_ls; do $PY scripts/trojan_nbody.py 10000 results/variants/$v/hz_targets.csv; done
 $PY scripts/trojan_prior.py

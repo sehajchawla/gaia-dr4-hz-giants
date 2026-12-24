@@ -7,13 +7,13 @@
  "n_with_m1": 6955,
  "n_planet_p>0.5": 2601,
  "n_ohz_p>0.5": 419,
- "n_chz_p>0.5": 317,
+ "n_chz_p>0.5": 318,
  "n_ohz_within_100pc": 86,
  "n_ohz_within_50pc": 26,
  "n_ohz_whole_orbit": 303,
- "n_ohz_moon_window": 371,
- "n_ohz_can_keep_earth_mass_moon": 417,
- "n_chz_0p1_p>0.5": 300,
+ "n_ohz_moon_window": 361,
+ "n_ohz_can_keep_earth_mass_moon": 411,
+ "n_chz_0p1_p>0.5": 299,
  "n_ohz_trojan_mass_criterion_ok": 419,
  "n_ohz_year_alias": 7,
  "n_ohz_scanlaw_alias": 5,
@@ -27,7 +27,7 @@
   "D_flagged": 7
  },
  "n_ohz_gold_within_100pc": 7,
- "n_ohz_mars_mass_moon_ok": 418,
+ "n_ohz_mars_mass_moon_ok": 412,
  "lum_source_counts_hz": {
   "MG+BC": 419
  },
@@ -49,20 +49,23 @@
   "no_write_sample": true,
   "exclude_evolved": false,
   "no_extinction": false,
+  "ext_scale": 1.0,
   "no_corr": false,
-  "acrit_scale": 1.0
+  "acrit_scale": 1.0,
+  "acrit_model": "rosario",
+  "period_model": "gaia"
  },
  "n_ohz_chz_gold_strict": 182,
  "median_e_hz": 0.0,
  "median_m2_hz": 9.511465683003175,
- "sum_p_ohz_planets": 471.75350000000003,
- "sum_p_ohz_A": 26.500999999999998,
- "n_ohz_near_threshold": 87,
+ "sum_p_ohz_planets": 471.66650000000004,
+ "sum_p_ohz_A": 26.503999999999998,
+ "n_ohz_near_threshold": 86,
  "n_ohz_supp": 38,
  "n_ohz_alternative": 82,
  "n_ohz_evolved": 104,
  "n_ohz_not_evolved": 315,
- "n_ohz_mmoon_capped": 407,
+ "n_ohz_mmoon_capped": 398,
  "n_ohz_cw_mars": 405,
  "median_e_over_sig_hz": 3.293592693272327,
  "frac_e_lt_2sig_hz": 0.0,
@@ -79,20 +82,20 @@
  "S_moon_runaway": 1.23858507400021,
  "lum_calibration": {
   "hot": {
-   "n": 1728,
-   "median": -0.018462266984082515,
-   "sigma": 0.02201378567895076
+   "n": 1741,
+   "median": -0.018376910661731437,
+   "sigma": 0.022132100881899378
   },
   "cool": {
-   "n": 1568,
-   "median": -0.18581480905435716,
-   "sigma": 0.08075539926824009
+   "n": 1575,
+   "median": -0.186234068012394,
+   "sigma": 0.08133453680450495
   }
  },
- "lum_err_dex": 0.02201378567895076,
- "sd_sum_p_ohz_planets": 12.035514519537584,
- "n_window_given_hz": 386,
- "n_window_peri_above_runaway": 86,
+ "lum_err_dex": 0.022132100881899378,
+ "sd_sum_p_ohz_planets": 12.03586398020516,
+ "n_window_given_hz": 380,
+ "n_window_peri_above_runaway": 76,
  "n_ohz_teff_lt4500": 7,
  "median_dist_by_tier": {
   "A_gold": 109.68113813667247,
@@ -123,5 +126,21 @@
   "D_flagged": 5499.658
  },
  "n_ohz_dist_gt200_orbital": 164,
- "median_a_edge_rp": 6.464065944983951
+ "teff_color_max": 7831.518550000001,
+ "bprp0_bluest_bin": 0.2750000000000001,
+ "n_ohz_teff_gt7200": 12,
+ "max_teff_hz": 7906.387,
+ "n_ohz_gsp_gt7200": 12,
+ "n_ohz_tcol_sat": 0,
+ "sum_pexo_hz": 256.45238412619995,
+ "n_pexo_hz": 368,
+ "n_ohz_m2upper_gt80_AB": 123,
+ "n_ohz_m2upper_known_AB": 175,
+ "n_ohz_tierB_pdark_only": 27,
+ "n_ohz_tierB_pdark_lt05": 64,
+ "n_ohz_tierB_pdark_only_hot": 6,
+ "n_ohz_P_gt1400_AB": 27,
+ "acrit_model": "rosario",
+ "period_model": "gaia",
+ "median_a_edge_rp": 6.464040796853089
 }

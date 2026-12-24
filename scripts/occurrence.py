@@ -7,13 +7,15 @@ Detection model, calibrated on DR4 itself (nothing below is typed in by hand):
     rho is drawn, for each injected planet, from the empirical distribution of sigma_a0/sigma_parallax of the 'Orbital'
     solutions of candidate hosts in the parent sample, in bins of orbital period;
   * P <= 2000 d (the DR4 baseline is ~66 months).
-Injected planets: dN/dlnM proportional to M^slope (slope 0, log-uniform, by default) in [1, 13] M_J, log-uniform in P across
+Injected planets: dN/dlnM proportional to M^slope (slope -0.31 of Cumming et al. 2008 by default, so that the RV comparison
+uses one mass function on both sides; log-uniform and M^-1 as variants) in [1, 13] M_J, log-uniform in P across
 each star's optimistic HZ, circular orbits, N_INJ per star. C_i = detected fraction; eta = N_obs / sum_i C_i / eff.
 eff is the empirical recovery efficiency of DR4 for known RV giants that the model predicts to be detectable; its binomial
 uncertainty is propagated by Monte Carlo together with the Poisson uncertainty of N_obs."""
 import numpy as np, pandas as pd, json
 from scipy.stats import poisson
 N_INJ = 400
+SLOPE = -0.31                       # Cumming et al. (2008) dN/dlnM ~ M^-0.31
 MJ = 9.547919e-4
 PBINS = np.array([0, 500, 1000, 1500, 2000.0])
 
@@ -76,7 +78,7 @@ def draw_mass(r, mlo, mhi, slope, n):
         return mlo * (mhi / mlo) ** u
     return (mlo ** slope + u * (mhi ** slope - mlo ** slope)) ** (1 / slope)
 
-def completeness(thr=THR, rho=None, mlo=1.0, mhi=13.0, slope=0.0, box=None, seed=1, pmax=2000.0, slices=None, rho_scale=1.0):
+def completeness(thr=THR, rho=None, mlo=1.0, mhi=13.0, slope=SLOPE, box=None, seed=1, pmax=2000.0, slices=None, rho_scale=1.0):
     """Fraction of injected planets detected around each parent star. rho=None draws rho per planet; a number fixes it.
     box=(Pmin, Pmax): log-uniform periods in that range instead of across the HZ.
     slices=[(lo, hi), ...]: also return, for each period slice, the fraction of injections that are detected in that slice."""
@@ -153,7 +155,7 @@ res = dict(threshold=THR, rho_median=RHO_MED, n_rho_calibration=int(len(cal)),
            n_rv_in_catalogue=int(pred.in_dr4_catalogue.sum()), eff=eff,
            n_det_before_cuts=N_DET_RAW, n_det_excl_rvc=N_EXCL_RVC, n_det_excl_outside_model_hz=N_EXCL_MODEL, nss_err_ratio=NSS_ERR_RATIO)
 
-# ---- nominal rate, 1-13 M_J, log-uniform masses
+# ---- nominal rate, 1-13 M_J, Cumming et al. mass slope
 C = completeness(); res['mean_C'] = float(C.mean()); res['eta_raw'] = len(det) / C.sum()
 res['eta'] = eta_of(C); res['eta_AB'] = eta_of(C, len(det_AB))
 r2 = np.random.default_rng(3)
@@ -172,13 +174,13 @@ C313 = completeness(mlo=3, mhi=13); n313 = int((det.m2_mj >= 3).sum())
 d313 = r2.poisson(n313, 100000) / C313.sum() / r2.beta(n_rec + 1, n_pred - n_rec + 1, 100000)
 res['eta_3_13'] = dict(n_det=n313, mean_C=float(C313.mean()), eta=n313 / C313.sum() / eff,
                        p16=float(np.percentile(d313, 16)), p84=float(np.percentile(d313, 84)))
-res['eta_slope'] = {str(sl): float(eta_of(completeness(slope=sl))) for sl in [-0.31, -1.0]}
+res['eta_slope'] = {str(sl): float(eta_of(completeness(slope=sl))) for sl in [0.0, -1.0]}
 
 # ---- other model choices
 res['eta_rho_median'] = float(eta_of(completeness(rho=RHO_MED)))
 C7 = completeness(thr=7.0); res['mean_C_thr7'] = float(C7.mean())
 res['eta_thr7'] = float(int((det.significance >= 7).sum()) / C7.sum() / eff)
-syst = [res['eta'], res['eta_rho_median'], res['eta_thr7'], res['eta_slope']['-0.31'], res['eta_binned_sum']]
+syst = [res['eta'], res['eta_rho_median'], res['eta_thr7'], res['eta_slope']['0.0'], res['eta_binned_sum']]
 res['eta_syst_lo'], res['eta_syst_hi'] = float(min(syst)), float(max(syst))
 
 # ---- host temperature: is one rate consistent with every type?
@@ -221,7 +223,7 @@ res['eta_cumming08_3_13'] = float(np.mean(Cn * I(3, 13, al) * (P_out ** be - P_i
 # so sum_i W_i * CS_i is the effective (completeness-weighted) ln P range searched in the slice.
 SL = [(0, 400), (400, 800), (800, 2000.01)]
 _, CS = completeness(slices=SL)
-_, CS31 = completeness(slope=-0.31, slices=SL)
+CS31 = CS
 P_in = 365.25 * np.sqrt(a_in ** 3 / M1); P_out = 365.25 * np.sqrt(a_out ** 3 / M1); W = np.log(P_out / P_in)
 eff_long = res['eff_by_period']['ge800']['k'] / res['eff_by_period']['ge800']['n']
 al, be = -0.31, 0.26
@@ -265,6 +267,13 @@ res['gamma_800_1400'] = _gam(int(((det.period >= 800) & (det.period < 1400)).sum
 res['gamma_1400_2000'] = _gam(int(((det.period >= 1400) & (det.period < 2000.01)).sum()), (W * CSs[1]).sum())
 _, CSr = completeness(slices=SL, rho_scale=NSS_ERR_RATIO)   # injected sigma_a0 as for an orbit solution
 res['gamma_long_rho_rescaled'] = _gam(nl, (W * CSr[2]).sum())
+# the same rate for other mass functions (log-uniform and M^-1), and without the planets already known from RVs
+res['gamma_long_slope'] = {}
+for sl in [0.0, -1.0]:
+    _, CSx = completeness(slope=sl, slices=SL); res['gamma_long_slope'][str(sl)] = _gam(nl, (W * CSx[2]).sum())
+_kn = det.source_id.isin(set(s.source_id[s.known_system.notna()]))
+res['gamma_long_known'] = int((_l & _kn).sum())
+res['gamma_long_noknown'] = _gam(int((_l & ~_kn).sum()), Wl)
 
 # F and G hosts together; efficiency against host temperature; conditional (binomial) test of the K-dwarf deficit
 from scipy.stats import binom
@@ -293,7 +302,7 @@ C1400 = completeness(pmax=1400.0); n1400 = int((det.period <= 1400).sum())
 res['eta_P_le_1400'] = dict(n_det=n1400, eta=float(n1400 / C1400.sum() / eff))
 res['eta_AB_effAB'] = float(len(det_AB) / C.sum() / (int((pred.recovered & pred.source_id.isin(s.source_id[s.reliability.isin(['A_gold', 'B_strict'])])).sum()) / n_pred))
 res['frac_window_det'] = float((det.p_moon_window > 0.5).mean())
-allv = dict(baseline=res['eta'], rho_median=res['eta_rho_median'], thr7=res['eta_thr7'], slope_m031=res['eta_slope']['-0.31'],
+allv = dict(baseline=res['eta'], rho_median=res['eta_rho_median'], thr7=res['eta_thr7'], slope_0=res['eta_slope']['0.0'],
             slope_m1=res['eta_slope']['-1.0'], binned=res['eta_binned_sum'], AB=res['eta_AB'], orbital_only=res['eta_orbital_only']['eta'],
             P_le_1400=res['eta_P_le_1400']['eta'])
 res['eta_all_variants'] = {k: float(v) for k, v in allv.items()}

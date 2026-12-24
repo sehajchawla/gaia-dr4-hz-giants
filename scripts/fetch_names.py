@@ -1,6 +1,6 @@
 """Catalogue names for HZ hosts from the Gaia archive's DR3 best-neighbour cross-matches (Hipparcos-2, Tycho-2).
 DR4 source_ids are inherited from DR3 for these stars. Writes data/catalog_names.csv. Network step.
-"""
+(SIMBAD was unreachable at the time of writing; scripts/fetch_simbad.py is kept as an alternative.)"""
 import pandas as pd, subprocess, io
 h = pd.read_csv('results/hz_targets.csv'); ids = ','.join(str(s) for s in h.source_id)
 def tap(q, out):

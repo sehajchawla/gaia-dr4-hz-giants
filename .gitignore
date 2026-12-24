@@ -10,3 +10,5 @@ paper/*.bbl
 paper/*.blg
 paper/draft.*
 paper/msNotes.bib
+# DR4 epoch astrometry (~100 MB), fetched by scripts/epoch_refit.py
+data/epoch_astrometry/

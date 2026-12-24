@@ -21,6 +21,8 @@ _wc = pd.read_csv('results/wide_companions.csv').sort_values('s_au')
 WC = _wc.groupby('host_id').companion_id.first(); WCS = _wc.groupby('host_id').s_au.min()
 _wca = _wc.merge(h[['source_id', 'semi_major_axis']].rename(columns={'source_id': 'host_id'}), on='host_id')
 ACC = set(_wca[_wca.acc_disp_mas_1msun > _wca.semi_major_axis].host_id)     # a 1 Msun companion could mimic the orbit
+_rt = pd.read_csv('results/rvs_test.csv'); VAR = set(_rt[(_rt.label == 'hz') & (_rt.rv_variable == True)].source_id)
+BRIGHT = {b_['host'] for b_ in json.load(open('results/wide_summary.json'))['bright_neighbour_10as']}
 # ---- Table: top 20 tier A/B targets
 t = h[h.reliability.isin(['A_gold', 'B_strict'])].head(20)
 rows, NONAME = [], []
@@ -30,6 +32,9 @@ for i, (_, r) in enumerate(t.iterrows(), 1):
     known = ('$^{d}$' if r.known_system in UNMATCHED else '$^{c}$') if isinstance(r.known_system, str) else ''
     known += '$^{e}$' if r.source_id in HNVAL else ''
     alias += '$^{g}$' if r.source_id in ACC else ''
+    alias += '$^{h}$' if (r.tierB_pdark_only and r.reliability == 'B_strict') else ''
+    alias += '$^{i}$' if r.gaia_candidate_id in BRIGHT else ''
+    alias += '$^{j}$' if r.source_id in VAR else ''
     if not isinstance(r.known_system, str) and not isinstance(r.cat_name, str): NONAME.append(str(r.source_id))
     pexo = '\\nodata' if not np.isfinite(r.p_exo_dpac) else f'{r.p_exo_dpac:.2f}'
     esig = '\\nodata' if r.ecc_fixed or not np.isfinite(r.eccentricity_error) else f'{r.eccentricity_error:.2f}'
@@ -39,7 +44,7 @@ for i, (_, r) in enumerate(t.iterrows(), 1):
                             f'{r.amax_moon_pro_rp:.0f}', f'{r.trojan_nbody_frac:.2f}', f'{r.theta_moon_max_mas:.2f}', f'{r.K_planet_ms:.0f}', tier(r)]) + r' \\')
 tex = r"""\begin{longrotatetable}
 \begin{deluxetable*}{rllrrrcrrrrrrrrrrrrc}
-\tablecaption{The twenty highest-ranked tier A and B habitable-zone giant planets.\label{tab:top}}
+\tablecaption{The twenty highest-ranked tier A and B habitable-zone giant-planet candidates.\label{tab:top}}
 \tablewidth{0pt}\tabletypesize{\scriptsize}
 \tablehead{\colhead{Rank} & \colhead{ASOI} & \colhead{Name} & \colhead{$d$} & \colhead{$M_1$} & \colhead{$T_{\rm eff}$} &
 \colhead{$M_2$} & \colhead{$P$} & \colhead{$e$} & \colhead{$\sigma_e$} & \colhead{$\langle S\rangle$} & \colhead{$p_{\rm OHZ}$} & \colhead{$p_{\rm CHZ}$} & \colhead{$P_{\rm exo}$} & \colhead{$a_0/\sigma_{a_0}$} &
@@ -56,10 +61,17 @@ optimistic and conservative habitable zones, $P_{\rm exo}$ the DPAC exoplanet pr
 of $L_4$/$L_5$ test particles that remain co-orbital for $10^4$ orbits, $\theta_m$ the angular size of $a_{\rm crit}$, and $K$ the stellar RV semi-amplitude implied
 by the DR4 orbit. $^{a}$Period within 10\% of one year or within 2\% of a scanning-law frequency (Section~\ref{sec:vetting}).
 $^{b}$DR4 eccentricity not fitted (exactly zero, or without an uncertainty). $^{c}$Planet known before DR4. $^{d}$Known system in which no literature companion has a period within 10\% of the DR4 value. $^{e}$HARPS-N velocities compatible with the DR4 orbit (``validated'' by \citealt{Sozzetti2026}, pending full confirmation). $^{f}$No Hipparcos, Tycho-2 or literature name; \textit{Gaia} DR3 """ + ', '.join(NONAME) + r""".
-""" + (r'$^{g}$A co-moving companion close enough that its pull could exceed the DR4 orbit (Section~\\ref{sec:vetting}).' + '\n' if set(t.source_id) & ACC else '') + r"""Ranks are within tiers A and B; the machine-readable table ranks all tiers.}
+""" + (r'$^{g}$A co-moving companion close enough that its pull could exceed the DR4 orbit (Section~\ref{sec:vetting}).' + '\n' if set(t.source_id) & ACC else '') + (
+r'$^{h}$In tier B only through $p_{\rm dark}>0.5$, not in the DPAC strict sample.' + '\n' if (t.tierB_pdark_only.astype(bool) & (t.reliability == 'B_strict')).any() else '') + (
+r'$^{i}$A star brighter than the host within 10\arcsec\ (Section~\ref{sec:vetting}).' + '\n' if t.gaia_candidate_id.isin(BRIGHT).any() else '') + (
+r'$^{j}$RVS velocities variable ($p<10^{-3}$ of constancy; Section~\ref{sec:rvcheck}).' + '\n' if t.source_id.isin(VAR).any() else '') + r"""Ranks are within tiers A and B; the machine-readable table ranks all tiers.}
 \end{deluxetable*}
 \end{longrotatetable}
 """
+# letter the conditional notes g, h, i consecutively in the order in which they appear
+_used = [c for c in 'ghij' if '$^{' + c + '}$' in tex.split('\\tablecomments')[0]]
+for _c in 'ghij': tex = tex.replace('$^{' + _c + '}$', '$^{@' + _c + '}$')
+for _new, _c in zip('ghij', _used): tex = tex.replace('$^{@' + _c + '}$', '$^{' + _new + '}$')
 open('paper/table_top.tex', 'w').write(tex)
 
 # ---- Table: archival HARPS RVs against the DR4 orbits (results/archival_rv.csv)
@@ -76,7 +88,7 @@ for r in ar.itertuples():
                            f'{r.period:.0f}', f'{r.K_pred:.0f}', f'{r.K_pred_lo95:.0f}--{r.K_pred_hi95:.0f}', f'${r.K_fit:.0f}\\pm{r.K_fit_err:.0f}$',
                            f'{r.chi2_const - r.chi2_dr4_freeK:.0f}', r.verdict]) + r' \\')
 tex4 = r'''\begin{deluxetable*}{llcrrrrrrrl}
-\tablecaption{Archival HARPS velocities compared with the DR4 orbits of HZ planets.\label{tab:rv}}
+\tablecaption{Archival HARPS velocities compared with the DR4 orbits of HZ candidates.\label{tab:rv}}
 \tablewidth{0pt}\tabletypesize{\footnotesize}
 \tablehead{\colhead{Name} & \colhead{ASOI} & \colhead{Tier} & \colhead{$N_{\rm RV}$} & \colhead{Span} & \colhead{$P_{\rm DR4}$} & \colhead{$K_{\rm pred}$} &
 \colhead{95\% range} & \colhead{$K_{\rm fit}$} & \colhead{$\Delta\chi^2$} & \colhead{Verdict} \\
@@ -87,7 +99,7 @@ tex4 = r'''\begin{deluxetable*}{llcrrrrrrrl}
 \tablecomments{Velocities from the HARPS database of \citet{Trifonov2020} as updated by \citet{Perdelwitz2024}. $K_{\rm pred}$ is the
 semi-amplitude implied by the DR4 orbit, with its central 95\% range from the DR4 uncertainties. $K_{\rm fit}$ is fitted to the velocities
 with every other element of the DR4 orbit (period, eccentricity, argument and time of periastron) held fixed, and $\Delta\chi^2$ is its
-improvement over a constant velocity. Unconstrained: $K_{\rm pred}$ spans more than a factor of ten.}
+improvement over a constant velocity. ``Consistent'': $\Delta\chi^2>25$ and $K_{\rm fit}$ lies within the 95\% range of $K_{\rm pred}$; ``inconsistent'': either condition fails; ``unconstrained'': the 95\% range of $K_{\rm pred}$ spans more than a factor of ten; ``multi-planet'': the velocities are dominated by other planets that a single Keplerian does not model.}
 \end{deluxetable*}
 '''
 open('paper/table_rv.tex', 'w').write(tex4)
@@ -104,7 +116,7 @@ for r in ar.itertuples():
                            f'{r.period:.0f}', f'{r.K_pred:.0f}', f'{r.K_pred_lo95:.0f}--{r.K_pred_hi95:.0f}', f'${r.K_fit:.0f}\\pm{r.K_fit_err:.0f}$',
                            f'{r.chi2_const - r.chi2_dr4_freeK:.0f}', r.verdict]) + r' \\')
 tex4 = r'''\begin{deluxetable*}{llcrrrrrrrl}
-\tablecaption{Archival HARPS velocities compared with the DR4 orbits of HZ planets.\label{tab:rv}}
+\tablecaption{Archival HARPS velocities compared with the DR4 orbits of HZ candidates.\label{tab:rv}}
 \tablewidth{0pt}\tabletypesize{\footnotesize}
 \tablehead{\colhead{Name} & \colhead{ASOI} & \colhead{Tier} & \colhead{$N_{\rm RV}$} & \colhead{Span} & \colhead{$P_{\rm DR4}$} & \colhead{$K_{\rm pred}$} &
 \colhead{95\% range} & \colhead{$K_{\rm fit}$} & \colhead{$\Delta\chi^2$} & \colhead{Verdict} \\
@@ -115,7 +127,7 @@ tex4 = r'''\begin{deluxetable*}{llcrrrrrrrl}
 \tablecomments{Velocities from the HARPS database of \citet{Trifonov2020} as updated by \citet{Perdelwitz2024}. $K_{\rm pred}$ is the
 semi-amplitude implied by the DR4 orbit, with its central 95\% range from the DR4 uncertainties. $K_{\rm fit}$ is fitted to the velocities
 with every other element of the DR4 orbit (period, eccentricity, argument and time of periastron) held fixed, and $\Delta\chi^2$ is its
-improvement over a constant velocity. ``Unconstrained'': $K_{\rm pred}$ spans more than a factor of ten.}
+improvement over a constant velocity. ``Consistent'': $\Delta\chi^2>25$ and $K_{\rm fit}$ lies within the 95\% range of $K_{\rm pred}$; ``inconsistent'': either condition fails; ``unconstrained'': the 95\% range of $K_{\rm pred}$ spans more than a factor of ten; ``multi-planet'': the velocities are dominated by other planets that a single Keplerian does not model.}
 \end{deluxetable*}
 '''
 open('paper/table_rv.tex', 'w').write(tex4)
@@ -143,12 +155,40 @@ B (strict or $p_{\rm dark}>0.5$) & ''' + str(rb.get('B_strict', 0)) + r''' \\
 C (other) & ''' + str(rb.get('C_other', 0)) + r''' \\
 D (flagged) & ''' + str(rb.get('D_flagged', 0)) + r''' \\
 \enddata
-\tablecomments{Each indented row is a subset of the row above. $^{a}$\texttt{Orbital} or \texttt{OrbitalAlternative}
+\tablecomments{Each indented row is a subset of the row above. $p_{\rm planet}$, $p_{\rm OHZ}$ and $p_{\rm CHZ}$ are defined in Sections~\ref{sec:mass} and \ref{sec:hz}, and the tiers and $p_{\rm dark}$ in Section~\ref{sec:vetting}. $^{a}$\texttt{Orbital} or \texttt{OrbitalAlternative}
 solution with positive $a_0$ and parallax, from the main or supplementary orbit table; entries flagged as rejected,
 spurious or binary in the catalog comments are removed.}
 \end{deluxetable}
 '''
 open('paper/table_selection.tex', 'w').write(tex)
+
+# ---- Table: RV follow-up plan, the fifteen highest-ranked new tier A/B candidates
+rp = pd.read_csv('results/rv_plan.csv')
+rp = rp[rp.reliability.isin(['A_gold', 'B_strict'])].copy(); rp['rank_ab'] = np.arange(1, len(rp) + 1)   # rank within tiers A and B, as in Table 2
+rp = rp[rp.new & rp.reliability.isin(['A_gold', 'B_strict'])].head(15)
+from astropy.time import Time
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+def _d(j): return Time(j, format='jd').strftime('%Y %b %d') if np.isfinite(j) else '\\nodata'
+rows = []
+for r in rp.itertuples():
+    site = 'N,S' if (r.north_ok and r.south_ok) else ('N' if r.north_ok else 'S')
+    ex = sorted([r.rv_extremum_a_bjd, r.rv_extremum_b_bjd])
+    rows.append(' & '.join([str(int(r.rank_ab)), r.gaia_candidate_id.replace('Gaia-ASOI-', '') + ('$^{a}$' if r.source_id in VAR else ''), f'{r.phot_g_mean_mag:.1f}', f'{r.dec:+.0f}'.replace('-', '$-$'),
+                            f'{r.period:.0f}', f'{r.K_planet_ms:.0f}', MON[int(r.opposition_month) - 1], site, _d(ex[0]), _d(ex[1]),
+                            f'{r.phase_unc_2027p5_d:.0f}']) + r' \\')
+tex = r"""\begin{deluxetable*}{rlrrrrlllll}
+\tablecaption{Radial-velocity follow-up of the fifteen highest-ranked new tier A and B candidates.\label{tab:rvplan}}
+\tablewidth{0pt}\tabletypesize{\footnotesize}
+\tablehead{\colhead{Rank} & \colhead{ASOI} & \colhead{$G$} & \colhead{Dec} & \colhead{$P$} & \colhead{$K$} & \colhead{Opp.} & \colhead{Site} &
+\colhead{RV extremum 1} & \colhead{RV extremum 2} & \colhead{$\sigma_\phi$} \\
+\colhead{} & \colhead{} & \colhead{(mag)} & \colhead{(deg)} & \colhead{(d)} & \colhead{(m\,s$^{-1}$)} & \colhead{} & \colhead{} & \colhead{} & \colhead{} & \colhead{(d)}}
+\startdata
+""" + '\n'.join(rows) + r"""
+\enddata
+\tablecomments{Rank is within tiers A and B, as in Table~\ref{tab:top}. $K$ is the semi-amplitude predicted from the DR4 orbit for a dark companion. Opp.\ is the month in which the host is opposite the Sun, and Site gives whether it rises above airmass 2 at a northern (N, La Palma) or southern (S, La Silla) site. The two RV extrema are the first maximum and minimum of the predicted curve after 2027 January 1; astrometry does not fix the sign of the curve, so either may be the maximum. $\sigma_\phi$ is the timing uncertainty in mid-2027 from the DR4 period error, a lower bound because the DR4 period errors are underestimated at long periods (Section~\ref{sec:epoch}). A stellar companion would instead give an amplitude of about 1\,km\,s$^{-1}$ or more, or a second set of lines. $^{a}$RVS velocities variable (Section~\ref{sec:rvcheck}). The full list is in the repository (\texttt{results/rv\_plan.csv}).}
+\end{deluxetable*}
+"""
+open('paper/table_rvplan.tex', 'w').write(tex)
 
 # ---- Table: sensitivity
 s = pd.read_csv('results/sensitivity.csv')
@@ -162,7 +202,8 @@ lab = {'baseline': 'Baseline', 'lum_flame': r'FLAME luminosities and GSP-Phot $T
        'albedo_0.1': r'Moon Bond albedo 0.1', 'albedo_0.5': r'Moon Bond albedo 0.5', 'frg_270': r'Runaway limit 270\,W\,m$^{-2}$',
        'frg_320': r'Runaway limit 320\,W\,m$^{-2}$', 'moone_0.01': r'Moon eccentricity $e_m=0.01$', 'moone_0.0001': r'Moon eccentricity $e_m=10^{-4}$',
        'moonk2q_low': r'Moon $k_2/Q$ lowered tenfold', 'moonk2q_high': r'Moon $k_2/Q$ raised tenfold',
-       'acrit_nbody': r'Moon limit scaled to the $N$-body edge', 'seed2': r'Different random seed'}
+       'acrit_domingos': r'Moon limit of \citet{Domingos2006}', 'period_empirical': r'Empirical periods above 1400\,d',
+       'ext_x2': r'Extinction doubled', 'seed2': r'Different random seed'}
 groups = {'lum_flame': r'Stellar parameters', 'ecc_ls': r'Orbits and sample definition', 'albedo_0.1': r'Moon parameters',
           'seed2': 'Monte Carlo noise'}
 rows = []
@@ -176,7 +217,7 @@ tex = r"""\begin{deluxetable*}{lrrrrrrr}
 \startdata
 """ + '\n'.join(rows) + r"""
 \enddata
-\tablecomments{$N_{\rm OHZ}$ and $N_{\rm CHZ}$ count planets with probability $>0.5$ of lying in the optimistic and conservative HZ.
+\tablecomments{$N_{\rm OHZ}$ and $N_{\rm CHZ}$ count candidates with probability $>0.5$ of lying in the optimistic and conservative HZ; $N_{\rm A+B}$ counts the HZ candidates in tiers A and B, and $N_{<100\,{\rm pc}}$ those within 100\,pc. The median $e$ is over the HZ sample.
 $N_{\rm whole\,orbit}$ counts planets that stay in the optimistic HZ at pericenter and apocenter; $N_{\rm moon\,window}$ counts
 planets with $p_{\rm win}>0.5$, that is, with $a_{\rm crit}>a_{\rm heat}$ (Section~\ref{sec:moons}).}
 \end{deluxetable*}
@@ -211,11 +252,19 @@ smp['wide_s_au'] = smp.source_id.map(WCS)
 smp['acc_flag'] = smp.source_id.isin(ACC).astype(int)
 _known_ok = smp.known_system.notna() & ~smp.known_system.isin(UNMATCHED)
 smp['confirmed'] = (_known_ok | smp.source_id.isin(HNVAL)).astype(int)
-smp['acc_flag'] = smp.source_id.isin(ACC).astype(int)
-_known_ok = smp.known_system.notna() & ~smp.known_system.isin(UNMATCHED)
-smp['confirmed'] = (_known_ok | smp.source_id.isin(HNVAL)).astype(int)
+_rt = pd.read_csv('results/rvs_test.csv'); _rt = _rt[_rt.label == 'hz'].set_index('source_id')
+smp['m2_max_rvs'] = smp.source_id.map(_rt.m2_max_mj)
+smp['rv_variable'] = smp.source_id.map(_rt.rv_chisq_pvalue < 1e-3).astype(float)
+smp['rv_variable'] = smp.rv_variable.where(smp.source_id.isin(_rt.index))
+_ws = json.load(open('results/wide_summary.json'))
+_bn = {b_['host'] for b_ in _ws['bright_neighbour_10as']}
+smp['bright_nb'] = smp.gaia_candidate_id.isin(_bn).astype(int)
+_er = pd.read_csv('results/epoch_refit.csv').set_index('source_id') if os.path.exists('results/epoch_refit.csv') else None
+smp['Plo_refit'] = smp.source_id.map(_er.P_lo_prof) if _er is not None else np.nan
+smp['p_ohz_refit'] = smp.source_id.map(_er.p_ohz_refit) if _er is not None else np.nan
+smp['tierB_pdark_only'] = (smp.tierB_pdark_only.astype(bool) & (smp.reliability == 'B_strict')).astype(int)
 smp = smp.sort_values(['hz_rank', 'source_id'], na_position='last', kind='stable')
-for c_ in ['hz_rank', 'teff_use']:
+for c_ in ['hz_rank', 'teff_use', 'rv_variable']:
     smp[c_] = smp[c_].round().astype('Int64')
 MRT = [  # column, output name, unit, description, format
  ('hz_rank', 'Rank', None, 'Rank in the HZ target list, all tiers (blank: not in the HZ sample)', None),
@@ -253,8 +302,12 @@ MRT = [  # column, output name, unit, description, format
  ('wide_s_au', 'WSep', u.AU, 'Projected separation of that companion', '{:.0f}'),
  ('acc_flag', 'fAcc', None, '1 if a 1 Msun companion at that separation could displace the host by more than a0 over half the DR4 baseline', None),
  ('confirmed', 'Conf', None, '1 if a known planet with a literature period within 10% of the DR4 value, or HARPS-N validated', None),
- ('acc_flag', 'fAcc', None, '1 if a 1 Msun companion at that separation could displace the host by more than a0 over half the DR4 baseline', None),
- ('confirmed', 'Conf', None, '1 if a known planet with a literature period within 10% of the DR4 value, or HARPS-N validated', None),
+ ('tierB_pdark_only', 'fPdk', None, '1 if in tier B only through p_dark > 0.5 (not in the DPAC strict sample)', None),
+ ('m2_max_rvs', 'MmaxRVS', u.UnrecognizedUnit('Mjup'), 'Conservative 95% upper limit on the companion mass from the scatter of the DR4 RVS velocities (blank: no RVS data)', '{:.1f}'),
+ ('rv_variable', 'RVvar', None, '1 if the DR4 RVS velocities are variable (DPAC constancy p-value < 0.001)', None),
+ ('bright_nb', 'fBright', None, '1 if a star brighter than the host lies within 10 arcsec (Section 2.3)', None),
+ ('Plo_refit', 'Plorefit', u.d, 'Lower limit on the period (delta chi2 = 4) from our refit of the DR4 epoch astrometry (P > 1400 d only)', '{:.0f}'),
+ ('p_ohz_refit', 'pOHZrefit', None, 'Optimistic-HZ probability from the epoch-astrometry refit, substellar companions only (P > 1400 d only; prior dependent)', '{:.3f}'),
  ('p_exo_dpac', 'Pexo', None, 'DPAC exoplanet probability (blank: not given)', '{:.3f}'),
  ('p_lowmass_dpac', 'Plow', None, 'DPAC low-mass companion probability (blank: not given)', '{:.3f}'),
  ('p_dark', 'pDark', None, 'DPAC probability that the companion is dark (blank: not given)', '{:.3f}'),

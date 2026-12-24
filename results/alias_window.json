@@ -1,0 +1,26 @@
+{
+ "n": 440,
+ "n_known_matched": 20,
+ "n_known_matched_flag": 6,
+ "mean_chance_cover": 0.37175103305785123,
+ "expected_chance_flags": 163.57045454545454,
+ "n_flag": 159,
+ "n_flag_AB": 71,
+ "n_flag_new": 151,
+ "n_fixed": 12,
+ "n_fixed_also": 8,
+ "median_n_sidelobes": 10.0,
+ "median_T_d": 1872.2042218475224,
+ "n_flag_strong": 22,
+ "expected_chance_strong": 25.288636363636364,
+ "n_known_matched_flag_strong": 0,
+ "top20_AB_flagged": [
+  "Gaia-ASOI-06517",
+  "Gaia-ASOI-03110",
+  "Gaia-ASOI-00710",
+  "Gaia-ASOI-02136",
+  "Gaia-ASOI-06981",
+  "Gaia-ASOI-05884",
+  "Gaia-ASOI-00653"
+ ]
+}

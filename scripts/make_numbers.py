@@ -76,9 +76,22 @@ if os.path.exists(f'{R}/nbody_long.csv'):
     L = pd.read_csv(f'{R}/nbody_long.csv'); put('Nlongrun', len(L)); put('Nlongsurv', int((L.trojan_1e5_frac >= 0.5).sum()))
 if os.path.exists(f'{R}/nbody_multi.csv'):
     Mu = pd.read_csv(f'{R}/nbody_multi.csv'); put('Nmulti', len(Mu)); put('Nmultisurv', int((Mu.trojan_multi_frac >= 0.5).sum()))
-if os.path.exists(f'{R}/nbody_moons.csv'):
-    Mo = pd.read_csv(f'{R}/nbody_moons.csv'); rr = 0.5 * (Mo.moon_edge_nbody + Mo.moon_first_unstable) / Mo.moon_edge_domingos
-    put('Nmoonsim', len(Mo)); put('moonEdgeRatio', f'{rr.median():.2f}'); put('moonEdgeRatioLo', f'{rr.min():.2f}'); put('moonEdgeRatioHi', f'{rr.max():.2f}')
+from scipy.stats import spearmanr as _spr
+Mo = pd.read_csv(f'{R}/nbody_moons.csv')
+Mo['edge'] = np.where(Mo.moon_edge_nbody < 0.6, Mo.moon_edge_nbody + 0.01, Mo.moon_edge_nbody)   # midway to the first lost orbit
+Mo['ratio'] = Mo.edge / Mo.moon_edge_rosario
+M4 = Mo[Mo.norb == 10000]; M5 = Mo[Mo.norb == 100000]
+_msys = M4.groupby('source_id').agg(edge=('edge', 'mean'), ros=('moon_edge_rosario', 'first'), dom=('moon_edge_domingos', 'first'), e=('eccentricity', 'first'))
+_msys['ratio'] = _msys.edge / _msys.ros
+put('Nmoonsim', len(_msys)); put('Nmoonphase', M4.phase_set.nunique())
+put('moonEdgeRatio', f'{_msys.ratio.median():.2f}'); put('moonEdgeRatioLo', f'{_msys.ratio.min():.2f}'); put('moonEdgeRatioHi', f'{_msys.ratio.max():.2f}')
+put('moonEdgeRatioDom', f'{(_msys.edge / _msys.dom).median():.2f}')
+_byph = M4.groupby('phase_set').ratio.median(); put('moonPhaseLo', f'{_byph.min():.2f}'); put('moonPhaseHi', f'{_byph.max():.2f}')
+_rho = [_spr(g.eccentricity, g.ratio)[0] for _, g in M4.groupby('phase_set')]
+put('moonRhoLo', sg(min(_rho[1:]), '+.2f')); put('moonRhoHi', sg(max(_rho[1:]), '+.2f')); put('moonRhoFixed', sg(_rho[0], '+.2f')); put('moonRhoMean', sg(_spr(_msys.e, _msys.ratio)[0], '+.2f'))
+_l = M5.set_index('source_id').edge / M4[M4.phase_set == 0].set_index('source_id').edge
+put('moonLongRatio', f'{_l.median():.2f}'); put('moonLongMin', f'{_l.min():.2f}'); put('NmoonLongShrink', int((_l < 1).sum()))
+put('moonPhaseScatter', f'{M4.groupby("source_id").edge.std().median():.3f}')
 for tag in ['ecc_rvknown', 'ecc_ls']:
     p = f'{R}/variants/{tag}/hz_targets.csv'
     if os.path.exists(p):
@@ -129,7 +142,7 @@ put('effRecov', int(round(100 * O['eff'])))
 put('etaCorr', pcc(O['eta'])); put('etaPlo', pcc(O['eta_p16'])); put('etaPhi', pcc(O['eta_p84'])); put('etaAB', pcc(O['eta_AB']))
 put('etaSysLo', pcc(O['eta_syst_lo'])); put('etaSysHi', pcc(O['eta_syst_hi']))
 put('etaRhoMed', pcc(O['eta_rho_median'])); put('etaThrSeven', pcc(O['eta_thr7'])); put('ComplThrSeven', f"{O['mean_C_thr7']:.2f}")
-put('etaSlopeC', pcc(O['eta_slope']['-0.31'])); put('etaSlopeOne', pcc(O['eta_slope']['-1.0']))
+put('etaSlopeZero', pcc(O['eta_slope']['0.0'])); put('etaSlopeOne', pcc(O['eta_slope']['-1.0']))
 put('etaBinned', pcc(O['eta_binned_sum'])); put('etaBinnedErr', pcc(O['eta_binned_sum_err']))
 for k_, nm_ in [('1-3', 'One'), ('3-6', 'Two'), ('6-13', 'Three')]:
     b_ = O['eta_by_mass'][k_]
@@ -150,7 +163,7 @@ put('NwinAlbLo', sens.loc['albedo_0.1', 'n_window']); put('NwinAlbHi', sens.loc[
 put('NwinEmHi', sens.loc['moone_0.01', 'n_window']); put('NwinKqLo', sens.loc['moonk2q_low', 'n_window']); put('NwinKqHi', sens.loc['moonk2q_high', 'n_window'])
 put('NwinFrgLo', sens.loc['frg_270', 'n_window']); put('NwinFrgHi', sens.loc['frg_320', 'n_window']); put('NohzLS', sens.loc['ecc_ls', 'n_ohz'])
 put('NwholeLS', sens.loc['ecc_ls', 'n_whole']); put('medELS', f"{sens.loc['ecc_ls', 'med_e']:.2f}")
-put('NwinAcrit', sens.loc['acrit_nbody', 'n_window']); put('NohzEvol', sens.loc['no_evolved', 'n_ohz'])
+put('NwinDom', sens.loc['acrit_domingos', 'n_window']); put('NohzPemp', sens.loc['period_empirical', 'n_ohz']); put('NohzExtTwo', sens.loc['ext_x2', 'n_ohz']); put('NohzEvol', sens.loc['no_evolved', 'n_ohz'])
 put('NohzLumUp', sens.loc['lum_up', 'n_ohz']); put('NohzLumDown', sens.loc['lum_down', 'n_ohz'])
 fl = pd.read_csv('results/variants/lum_flame/hz_targets.csv'); gain = samp[samp.source_id.isin(set(fl.source_id) - set(hz.source_id))]
 put('NFlameBadT', int(gain.teff_gsp_bad.sum())); put('NFlameNew', len(gain))
@@ -176,7 +189,7 @@ tn = abn.iloc[0]; put('TopNewName', tn.gaia_candidate_id); put('TopNewDist', f'{
 put('TopNewRank', int(list(ab.source_id).index(tn.source_id) + 1))
 put('TopKnown', _re.sub(r'^([A-Za-z]+)(\d)', r'\1~\2', t.known_system) if isinstance(t.known_system, str) else t.gaia_candidate_id)
 
-# --- round-3 additions: DPAC probabilities, significance, long periods, seeds, Trojan prior, period slices, validation
+# --- DPAC probabilities and related quantities: DPAC probabilities, significance, long periods, seeds, Trojan prior, period slices, validation
 px = S['n_ohz_pexo']; put('NpexoHi', px['ge05']); put('NpexoLo', px['lt05']); put('NpexoNone', px['none']); put('NpexoHiAB', px['ge05_AB'])
 put('NmupLow', S['n_ohz_m2upper_lt30']); put('NmupHigh', S['n_ohz_m2upper_gt80']); put('NmupKnown', S['n_ohz_m2upper_known'])
 put('NpdarkLow', S['n_ohz_pdark_lt0p1'])
@@ -227,7 +240,7 @@ uc = V['unconditional']; put('valNall', uc['n']); put('valNallTen', uc['n_within
 bl_ = list(uc['bins'].values())
 put('valShortN', bl_[0]['n']); put('valShortK', bl_[0]['n_within10']); put('valMidN', bl_[1]['n']); put('valMidK', bl_[1]['n_within10'])
 put('valBelowN', bl_[0]['n'] + bl_[1]['n']); put('valBelowK', bl_[0]['n_within10'] + bl_[1]['n_within10'])
-put('valLongN', bl_[2]['n']); put('valLongK', bl_[2]['n_within10']); put('valLongLonger', bl_[2]['n_lit_longer'])
+put('valLongN', bl_[2]['n']); put('valLongK', bl_[2]['n_within10']); put('valLongLonger', bl_[2]['n_lit_longer']); put('valLongDisagree', bl_[2]['n'] - bl_[2]['n_within10'])
 put('valNhzUnmatched', len(uc['hz_known_unmatched_any_mass']))
 put('valHzUnmatchedNames', ', '.join(sorted((_re.sub(r'^HD(\d)', r'HD~\1', n_) for n_ in uc['hz_known_unmatched_any_mass']), key=lambda x: (_re.sub(r'[\d~ ]', '', x), int(_re.sub(r'\D', '', x) or 0)))))
 put('valNgaia', V['n_truemass_uses_gaia']); put('valSignPone', f"{V['sign_test_p_onesided']:.2f}"); put('valWilcoxP', f"{V['wilcoxon_p']:.2f}")
@@ -236,8 +249,7 @@ put('NohzPexoHi', px['ge05'])
 put('TopNewSig', f'{tn.significance:.1f}')
 put('minEIRPname', _re.sub(r'^([A-Za-z]+)(\d)', r'\1~\2', str(bl.loc[bl.bl_min_eirp_W.idxmin()].known_system or bl.loc[bl.bl_min_eirp_W.idxmin()].gaia_candidate_id)))
 put('minEIRPtier', {'A_gold': 'A', 'B_strict': 'B', 'C_other': 'C', 'D_flagged': 'D'}[bl.loc[bl.bl_min_eirp_W.idxmin()].reliability])
-if os.path.exists(f'{R}/nbody_moons.csv'):
-    put('NmoonEhigh', int((Mo.eccentricity > 0.5).sum()))
+put('NmoonEhigh', int((_msys.e > 0.5).sum()))
 tmax = samp.teff_color.max(); put('NtcolSat', int((np.isclose(hz.teff_use, tmax)).sum())); put('tcolMax', int(round(tmax, -1)))
 put('NteffHot', int((hz.teff_use > 7200).sum())); put('teffHotPhrase', 'no HZ host is' if (hz.teff_use > 7200).sum() == 0 else f'{int((hz.teff_use > 7200).sum())} HZ hosts are')
 put('rhoMid', f"{list(rb_.values())[1]:.1f}")
@@ -349,6 +361,158 @@ if len(_w):
     _rvh = float(_gs.loc[_w.host_id, 'radial_velocity']); put('wideOneSixtyRVhost', f'{_rvh:.1f}'); put('wideOneSixtyRVcomp', f'{_w.radial_velocity:.1f}')
     # SB9 systemic velocities of tau1 Hya (Pourbaix et al. 2004, Seq 2549): 10.85 km/s (1991A&A...248..485D), 10.48 km/s (2012MNRAS.422...14H)
     _v0 = np.mean([10.85, 10.48]); put('wideOneSixtyDvThree', f'{np.hypot(_w.dvtan_kms, _rvh - _v0):.1f}')
+# --- further quantities: expected planet number, Teff, tiers, occurrence variants, RV plan, epoch refit, aliases, wide pairs
+put('sumPexo', f"{S['sum_pexo_hz']:.0f}"); put('NpexoHz', S['n_pexo_hz'])
+put('NmupHighAB', S['n_ohz_m2upper_gt80_AB']); put('NmupKnownAB', S['n_ohz_m2upper_known_AB'])
+put('NteffHotGsp', S['n_ohz_gsp_gt7200']); put('maxTeffHz', int(round(S['max_teff_hz'], -1))); put('bprpBlue', f"{S['bprp0_bluest_bin']:.2f}")
+put('NpdOnly', S['n_ohz_tierB_pdark_only']); put('NpdOnlyHot', S['n_ohz_tierB_pdark_only_hot']); put('NBpdLow', S['n_ohz_tierB_pdark_lt05'])
+put('NlongPABw', S['n_ohz_P_gt1400_AB'])
+put('sumPohzAll', f"{S['sum_p_ohz_planets']:.0f}")
+gs = O['gamma_long_slope']
+put('gamFlat', f"{100 * gs['0.0']['gamma']:.1f}"); put('gamSteep', f"{100 * gs['-1.0']['gamma']:.1f}")
+gnk = O['gamma_long_noknown']; put('gamNoKnown', f"{100 * gnk['gamma']:.1f}"); put('gamNoKnownLo', f"{100 * gnk['p16']:.1f}"); put('gamNoKnownHi', f"{100 * gnk['p84']:.1f}")
+put('NgamKnown', O['gamma_long_known']); put('NgamNoKnown', gnk['n_det'])
+put('etaCumRatio', f"{O['eta_cumming08'] / O['eta']:.1f}")
+# Trojan prior range
+put('trojRangeLo', f"{tp['range_lo']:.0f}"); put('trojRangeHi', f"{tp['range_hi']:.0f}")
+put('trojSdLo', f"{tp['range_sd_only'][0]:.0f}"); put('trojSdHi', f"{tp['range_sd_only'][1]:.0f}"); put('trojSdNarrow', f"{tp['expected_sd0p1']:.0f}")
+put('trojMeanLo', f"{tp['range_mean_only'][0]:.0f}"); put('trojMeanHi', f"{tp['range_mean_only'][1]:.0f}")
+put('trojPlowLight', f"{tp['prior_p_e_lt_0p15']['0.38_0.2']:.2f}"); put('trojPlowHeavy', f"{tp['prior_p_e_lt_0p15']['0.47_0.2']:.2f}")
+# acceleration solutions among the HZ hosts
+_acc2 = pd.concat([pd.read_csv('data/accel.csv'), pd.read_csv('data/accel_supp.csv')])
+put('NaccSol', int(hz.source_id.isin(_acc2.source_id).sum())); put('NaccSolAB', int(hz[hz.reliability.isin(['A_gold', 'B_strict'])].source_id.isin(_acc2.source_id).sum()))
+# HARPS-N RV counts of the validated HZ planets
+put('hnRVmin', int(hn[hn.source_id.isin(hvz.source_id)].n_rv.min())); put('hnRVmax', int(hn[hn.source_id.isin(hvz.source_id)].n_rv.max()))
+# RV plan and RVS luminous-companion test
+RP = json.load(open(f'{R}/rv_plan.json'))
+put('NrvNewAB', RP['n_new_AB']); put('NrvEasy', RP['n_new_AB_G12_K30']); put('medKnewAB', int(round(RP['median_K_new_AB'])))
+put('NrvPhase', RP['n_new_AB_phase_unc_lt_P10'])
+put('NrvsExclNom', RP['n_hz_star_excluded_nominal']); put('injFalseExcl', int(round(100 * RP['inj_mean_false_excl']))); put('injNgt', RP['inj_n_gt5pct'])
+put('medKeightyExcl', f"{RP['median_K80_excluded_kms']:.1f}"); put('NrvsVarExcl', word(RP['n_hz_variable_and_excluded']))
+put('rvsVarExclNames', ', '.join(x.replace('Gaia-ASOI-', '') for x in RP['variable_and_excluded']))
+put('NrvsBlend', word(RP['n_hz_blend'])); put('NrvsHz', RP['n_hz_rvs']); put('NrvsExcl', RP['n_hz_star_excluded']); put('NrvsExclNew', RP['n_hz_star_excluded_new']); put('NrvsNew', RP['n_hz_rvs_new'])
+bt = RP['by_tier']
+for t_, n_ in [('A_gold', 'A'), ('B_strict', 'B'), ('C_other', 'C'), ('D_flagged', 'D')]:
+    put('NrvsExcl' + n_, bt[t_]['excluded']); put('NrvsN' + n_, bt[t_]['n']); put('NrvsVar' + n_, bt[t_]['variable'])
+    put('pctRvsExcl' + n_, int(round(100 * bt[t_]['excluded'] / bt[t_]['n'])))
+put('NrvsVar', RP['n_hz_rv_variable']); put('NrvsVarNewAB', RP['n_hz_rv_variable_new_AB'])
+put('NrvsKnown', RP['n_known_validated_rvs']); put('NrvsKnownOK', RP['n_known_validated_not_excluded'])
+put('NrvsCtl', RP['n_control']); put('NrvsCtlOK', RP['n_control_not_excluded']); put('NrvsCtlCons', RP['n_control_consistent_own_mass'])
+put('medCtlMass', int(round(RP['median_control_m2_mj'], -1)))
+put('NrvsBlowPd', RP['n_tierB_pdark_lt05_rvs']); put('NrvsBlowPdExcl', RP['n_tierB_pdark_lt05_excluded'])
+put('NknownPd', RP['n_known_pdark']); put('NknownPdLow', RP['n_known_pdark_lt0p1'])
+put('medKeighty', f"{RP['median_K80_kms']:.1f}"); put('medSigRVS', f"{RP['median_sigma_kms']:.1f}"); put('medNRVS', int(RP['median_N']))
+put('medMmaxRVS', int(round(RP['median_m2max_mj'], -1)))
+_rp = pd.read_csv(f'{R}/rv_plan.csv').set_index('gaia_candidate_id')
+put('KoneSixty', int(round(_rp.loc['Gaia-ASOI-00160', 'K_planet_ms'])))
+# epoch-astrometry refit (P > 1400 d)
+ER = json.load(open(f'{R}/epoch_refit.json'))
+for k_, n_ in [('n_targets', 'NrefitHz'), ('n_AB', 'NrefitAB'), ('n_p_within10_gt05', 'NrefitConsist'), ('n_refit_hz_gt05', 'NrefitHzStay'),
+               ('n_refit_hz_gt05_AB', 'NrefitHzStayAB'), ('n_validation', 'NrefitVal'), ('n_validation_lit_in_68', 'NrefitValIn'),
+               ('n_validation_dr4_in_68', 'NrefitValDR'), ('n_validation_ref_closer', 'NrefitValCloser')]:
+    put(n_, ER[k_])
+_ert = pd.read_csv(f'{R}/epoch_refit.csv'); _ert = _ert[_ert.in_hz_sample]; _lv2 = _ert[_ert.p_ohz_refit <= 0.5]
+put('NrefitLeave', len(_lv2)); put('NrefitLeaveC', int((_lv2.reliability == 'C_other').sum()))
+put('refitSumP', f"{ER['sum_p_ohz_refit']:.0f}"); put('refitMedRatio', f"{ER['median_ratio_P50_dr4']:.2f}"); put('refitJit', f"{ER['median_jitter']:.3f}")
+put('refitMedWithin', f"{ER['median_p_within10']:.2f}")
+_all = pd.read_csv(f'{R}/epoch_refit.csv'); _val = _all[_all.P_ref.notna()]
+put('NrefitOpen', ER['n_P_hi_open']); put('NrefitDrFour', int((_ert.dchi2_dr4P < 4).sum())); put('NrefitDrOne', int((_ert.dchi2_dr4P < 1).sum()))
+put('refitPloRatio', f"{ER['median_Plo_over_dr4']:.2f}"); put('NrefitValAbove', ER['n_validation_ref_above_Plo'])
+put('NrefitValLonger', int((_val.P_ref > _val.P_dr4).sum()))
+_st = [ER['n_refit_hz_gt05'], ER['n_refit_hz_gt05_pmax5000'], int((_ert.p_ohz_refit_noprior > 0.5).sum())]
+put('NrefitStayLo', min(_st)); put('NrefitStayHi', max(_st))
+_sm = [ER['sum_p_ohz_refit'], ER['sum_p_ohz_refit_pmax5000'], ER['sum_p_ohz_refit_noprior']]
+put('refitSumLo', f"{min(_sm):.0f}"); put('refitSumHi', f"{max(_sm):.0f}"); put('refitSumDR', f"{_ert.p_ohz_at_dr4P.sum():.0f}")
+_ab2 = _ert[_ert.reliability.isin(['A_gold', 'B_strict'])]
+_sab = [int((_ab2.p_ohz_refit > 0.5).sum()), int((_ab2.p_ohz_refit_pmax5000 > 0.5).sum()), int((_ab2.p_ohz_refit_noprior > 0.5).sum())]
+put('NrefitStayABLo', min(_sab)); put('NrefitStayABHi', max(_sab))
+# per-source spectral windows
+AW = json.load(open(f'{R}/alias_window.json'))
+put('NawFlag', AW['n_flag']); put('NawFlagAB', AW['n_flag_AB']); put('NawNew', AW['n_flag_new']); put('NawExp', f"{AW['expected_chance_flags']:.0f}")
+put('NawKnown', AW['n_known_matched']); put('NawKnownFlag', AW['n_known_matched_flag']); put('pctAwCover', int(round(100 * AW['mean_chance_cover'])))
+put('NawStrong', AW['n_flag_strong']); put('NawKnownStrong', AW['n_known_matched_flag_strong']); put('NawStrongExp', f"{AW['expected_chance_strong']:.0f}")
+put('NawTopFlag', len(AW['top20_AB_flagged'])); put('awTopNames', ', '.join(x.replace('Gaia-ASOI-', '') for x in AW['top20_AB_flagged']) or 'none')
+# wide companions: chance alignments, wider pairs, orbital sense, ZLK
+WS = json.load(open(f'{R}/wide_summary.json'))
+put('wideChance', WS['n_chance_10k']); put('wideChanceHosts', WS['n_chance_hosts_10k']); put('wideChanceTwenty', WS['n_chance_20k'])
+_c1, _c2 = WS['n_chance_10k'], WS['n_chance_20k']
+put('wideChancePhrase', 'no chance alignment within 20{,}000\\,au' if _c2 == 0 else f'{_c1} chance alignments within 10{{,}}000\\,au and {_c2} within 20{{,}}000\\,au')
+put('wideFar', WS['n_hosts_10k_20k']); put('wideFarOnly', WS['n_hosts_10k_20k_only'])
+put('wideFarNames', ', '.join(x.replace('Gaia-ASOI-', '') for x in WS['far_only']))
+put('wideSenseN', WS['sense']['n_measured']); put('wideSenseSame', WS['sense']['n_same']); put('wideSenseP', f"{WS['sense']['p_binom']:.1g}")
+put('wideZlkN', WS['zlk']['n_hosts']); put('wideZlkAge', WS['zlk']['n_tzlk_lt_age']); put('wideZlkGR', WS['zlk']['n_tzlk_lt_age_and_tgr'])
+put('wideZlkMed', f"{WS['zlk']['median_tzlk_myr'] / 1e3:.1f}")
+_bn = WS['bright_neighbour_10as']; put('NbrightNb', len({b_['host'] for b_ in _bn}))
+put('brightNbNames', ', '.join(sorted({b_['host'].replace('Gaia-ASOI-', '') for b_ in _bn})))
+_x = [b_ for b_ in _bn if b_['host'] == 'Gaia-ASOI-00996']
+if _x:
+    _x = _x[0]; put('nbNineSep', f"{_x['sep_arcsec']:.1f}"); put('nbNineAU', comma(round(_x['sep_arcsec'] * 1000 / _x['plx_host'])))
+    put('nbNineRuwe', f"{_x['ruwe']:.1f}"); put('nbNineG', f"{_x['G']:.1f}"); put('nbNineGhost', f"{_x['G_host']:.1f}")
+_wcB = wc[(wc.reliability == 'B_strict')]; _pdk = hz.set_index('source_id').p_dark
+put('NwideBpdLow', int((_wcB.host_id.map(_pdk) < 0.5).groupby(_wcB.host_id).first().sum()))
+# --- phrases and single values used in the text
+put('NecZeroAltPhrase', 'all of them' if int((hz.eccentricity == 0).sum()) == int(((hz.eccentricity == 0) & (hz.sol_type == 'OrbitalAlternative')).sum()) else f"{int(((hz.eccentricity == 0) & (hz.sol_type == 'OrbitalAlternative')).sum())} of them")
+_nms = int((Mu.trojan_multi_frac >= 0.5).sum()); put('NmultisurvPhrase', f"{_nms} remain{'s' if _nms == 1 else ''}")
+_nw2 = wc[wc.sep_arcsec < 2].host_id.nunique(); put('NwideTwoAsWcap', word(_nw2).capitalize())
+_nv, _ns = len(hv), int(hv.source_id.isin(samp.source_id).sum())
+put('hnValSampleSentence', f'All {_nv} are in our sample.' if _nv == _ns else f'{word(_ns).capitalize()} of the {_nv} are in our sample.')
+_k = hz.set_index('gaia_candidate_id')
+put('dbicOneSixty', f"{_k.loc['Gaia-ASOI-00160', 'dbic_k1_hp']:.1f}")
+_abl = list(ab.gaia_candidate_id); put('rankNine', _abl.index('Gaia-ASOI-00996') + 1)
+put('rankHot', _abl.index('Gaia-ASOI-04758') + 1); put('teffHot', int(round(_k.loc['Gaia-ASOI-04758', 'teff_use'], -1)))
+_rtk = pd.read_csv('results/rvs_test.csv').set_index('gaia_candidate_id'); put('mmaxHot', int(round(_rtk.loc['Gaia-ASOI-04758', 'm2_max_mj'], -1)))
+if _x: put('nbNineDG', f"{_x['G_host'] - _x['G']:.1f}")
+_o = _k.loc['Gaia-ASOI-00065']; put('hdOSMass', f'{_o.m2_mj:.1f}'); put('hdOSP', f'{_o.period:.0f}')
+_kn = pd.read_csv('data/nasa_known_all.csv'); put('hdOSPlit', f"{_kn[_kn.pl_name == 'HD 175167 b'].pl_orbper.iloc[0]:.0f}")
+put('NteffHotW', word((hz.teff_use > 7200).sum()).capitalize() if (hz.teff_use > 7200).sum() < 10 else {10: 'Ten', 11: 'Eleven', 12: 'Twelve'}.get(int((hz.teff_use > 7200).sum()), str(int((hz.teff_use > 7200).sum()))))
+put('NecZeroW', word((hz.eccentricity == 0).sum())); put('NecNoSigW', word((hz.ecc_fixed.astype(bool) & (hz.eccentricity > 0)).sum()))
+put('NawKnownStrongW', 'none' if AW['n_known_matched_flag_strong'] == 0 else AW['n_known_matched_flag_strong'])
+put('sumPohzPpl', f"{(samp.p_ohz * samp.p_planet).sum():.0f}")
+# ---- moon distance criterion, Delta BIC context, refit and RVS calibration
+_kp = hz[hz.known_system.notna() & hz.p_exo_dpac.notna()]
+put('NpexoKnown', len(_kp)); put('sumPexoKnown', f"{_kp.p_exo_dpac.sum():.1f}")
+_e = hz.eccentricity.clip(upper=0.85)
+put('medAcritDomRp', int(round((hz.amax_moon_pro_rp * 0.4895 * (1 - 1.0305 * _e) / (0.4061 * (1 - 1.1257 * _e))).median(), -1)))
+_mr = [((0.4061 * (1 - 1.1257 * x)) / (0.4895 * (1 - 1.0305 * x))) ** 6.5 for x in (0.5, 0.0)]
+put('mmaxRedLo', int(round(100 * _mr[0]))); put('mmaxRedHi', int(round(100 * _mr[1])))
+_vu = pd.read_csv('results/validation_unconditional.csv'); _vk = samp[samp.source_id.isin(_vu[_vu.pdiff.abs() < 0.1].source_id) & samp.dbic_k1_hp.notna()]
+put('NdbicKnown', len(_vk)); put('dbicKnownMed', f"{_vk.dbic_k1_hp.median():.1f}"); put('NdbicKnownLow', int((_vk.dbic_k1_hp < 5).sum()))
+put('dbicHzMed', f"{hz.dbic_k1_hp.median():.1f}"); put('NdbicTopLow', int((ab.head(20).dbic_k1_hp < 5).sum()))
+_od = pd.read_csv('results/occurrence_detections.csv').merge(samp[['source_id', 'p_exo_dpac']], how='left')
+_od = _od[(_od.period >= 800) & (_od.period < 2000)]
+put('NgamPexo', int(_od.p_exo_dpac.notna().sum())); put('sumGamPexo', f"{_od.p_exo_dpac.sum():.0f}")
+_wcb_ids = pd.Index(_wcB.host_id.unique()); _low = [x for x in _wcb_ids if _pdk.get(x, 1) < 0.5]
+_rt = pd.read_csv('results/rvs_test.csv')
+put('NwideB', len(_wcb_ids)); put('NwideBpdLowExcl', int(_rt[_rt.source_id.isin(_low)].star_excluded.sum()))
+put('pctWideHosts', int(round(100 * wc.host_id.nunique() / len(hz))))
+_md = pd.read_csv(f'{R}/nbody_moons_dist.csv')
+put('NmoonDistSets', word(_md.phase_set.nunique())); put('NmoonDistRuns', len(_md)); put('NmoonDistSame', int((_md.edge_osc == _md.edge_dist).sum()))
+put('moonMaxE', f"{_msys.e[_msys.ratio.idxmax()]:.2f}"); put('moonMaxName', hz.set_index('source_id').gaia_candidate_id[_msys.ratio.idxmax()])
+_le = _msys[_msys.e <= 0.5]; put('moonRatioLoLe', f"{_le.ratio.min():.2f}"); put('moonRatioHiLe', f"{_le.ratio.max():.2f}")
+_tp = [int((pd.read_csv(f'{R}/trojan_phase_{k}.csv').trojan_nbody_frac >= 0.5).sum()) for k in (1, 2)]
+put('NtrojPhaseLo', min(_tp)); put('NtrojPhaseHi', max(_tp))
+# ---- refit-based sample size, moon-edge consistency, Trojan grid
+_ER2 = pd.read_csv(f'{R}/epoch_refit.csv'); _hz2 = _ER2[_ER2.in_hz_sample]; _ab2r = _hz2.reliability.isin(['A_gold', 'B_strict'])
+_st2 = [int((_hz2.p_ohz_refit > 0.5).sum()), int((_hz2.p_ohz_refit_pmax5000 > 0.5).sum())]
+put('NrefitStayLo', min(_st2)); put('NrefitStayHi', max(_st2)); put('NrefitStayNoMass', int((_hz2.p_ohz_refit_noprior > 0.5).sum()))
+_sab2 = [int((_hz2[_ab2r].p_ohz_refit > 0.5).sum()), int((_hz2[_ab2r].p_ohz_refit_pmax5000 > 0.5).sum())]
+put('NrefitStayABLo', min(_sab2)); put('NrefitStayABHi', max(_sab2)); put('NrefitDRcount', int((_hz2.p_ohz_at_dr4P > 0.5).sum()))
+_mm = hz.merge(_hz2[['source_id', 'p_ohz_refit']], how='left'); _keep = _mm.p_ohz_refit.isna() | (_mm.p_ohz_refit > 0.5)
+put('NohzRefit', int(_keep.sum())); put('NABrefit', int((_keep & _mm.reliability.isin(['A_gold', 'B_strict'])).sum()))
+put('NrefitDrop', int((~_keep).sum())); put('NrefitDropC', int(((~_keep) & (_mm.reliability == 'C_other')).sum()))
+_mn = M4.groupby('source_id').agg(mn=('edge', 'min'), ros=('moon_edge_rosario', 'first'))
+_mnr = _mn.mn / _mn.ros; put('moonMinRatio', f"{_mnr.median():.2f}"); put('moonMinRatioLo', f"{_mnr.min():.2f}"); put('moonMinRatioHi', f"{_mnr.max():.2f}")
+_M0 = M4[M4.phase_set == 0]; put('moonRhoDomFixed', sg(_spr(_M0.eccentricity, _M0.edge / _M0.moon_edge_domingos)[0], '+.2f'))
+put('moonDomFixed', f"{(_M0.edge / _M0.moon_edge_domingos).median():.2f}")
+put('NdbicHz', int(hz.dbic_k1_hp.notna().sum()))
+_TPj = json.load(open(f'{R}/trojan_prior.json')); _gall = [g['expected'] for g in _TPj['grid'] if np.isfinite(g['expected'])]
+put('trojWideLo', f"{min(_gall):.0f}"); put('trojWideHi', f"{max(_gall):.0f}")
+put('trojGridMeanLo', f"{min(g['dmean'] for g in _TPj['grid']):+.2f}".replace('-', '$-$')); put('trojGridSdLo', f"{min(g['sd'] for g in _TPj['grid']):.2f}")
+put('NrefitStayABPhrase', str(min(_sab2)) if min(_sab2) == max(_sab2) else f'{min(_sab2)}--{max(_sab2)}')
+put('NrefitStayPhrase', str(min(_st2)) if min(_st2) == max(_st2) else f'{min(_st2)}--{max(_st2)}')
+_t160 = hz.set_index('gaia_candidate_id').loc['Gaia-ASOI-00160']
+put('pexoOneSixty', f"{_t160.p_exo_dpac:.1f}"); put('mupOneSixty', f"{_t160.m2_dpac_upper / 9.547919e-4:.1f}")
+put('refitSumLo', f"{_hz2.p_ohz_refit.sum():.0f}"); put('refitSumHi', f"{_hz2.p_ohz_refit_pmax5000.sum():.0f}")
 with open('paper/numbers.tex', 'w') as f:
     f.write('% AUTO-GENERATED by scripts/make_numbers.py -- do not edit by hand\n')
     for k, v in M.items(): f.write(f'\\newcommand{{\\{k}}}{{{v}}}\n')

@@ -25,8 +25,13 @@ ap.add_argument('--lum-shift-dex', type=float, default=0.0, help='add this many 
 ap.add_argument('--no-write-sample', action='store_true')
 ap.add_argument('--exclude-evolved', action='store_true', help='drop hosts with FLAME evolstage > 360 (subgiants and beyond)')
 ap.add_argument('--no-extinction', action='store_true', help='ignore interstellar extinction (Vergely et al. 2022 map)')
+ap.add_argument('--ext-scale', type=float, default=1.0, help='multiply the 3D-map A_0 by this factor')
 ap.add_argument('--no-corr', action='store_true', help='ignore the DR4 correlations between parallax, a0, e and P')
-ap.add_argument('--acrit-scale', type=float, default=1.0, help='multiply the Domingos prograde limit (N-body check gives ~0.8)')
+ap.add_argument('--acrit-scale', type=float, default=1.0, help='multiply the prograde moon stability limit')
+ap.add_argument('--acrit-model', default='rosario', choices=['rosario', 'domingos'],
+                help='prograde moon limit: Rosario-Franco et al. (2020) 0.4061(1-1.1257e) R_H, or Domingos et al. (2006) 0.4895(1-1.0305e) R_H')
+ap.add_argument('--period-model', default='gaia', choices=['gaia', 'empirical'],
+                help="'empirical': for DR4 periods above 1400 d, draw P = P_DR4 x r with r from the ratios P_lit/P_DR4 of known planets")
 args = ap.parse_args()
 import os
 OUT = 'results' if args.tag == 'baseline' else f'results/variants/{args.tag}'
@@ -96,6 +101,7 @@ for col in ['gold_sample', 'strict_sample', 'white_dwarf_candidate']:
 d['spurious_flag'] = (d.ipd_frac_multi_peak > 10) | ((d.astro_scanangle_ampl35_over_error > 5) & (d.period < 365.25))
 d['ruwe_flag'] = d.ruwe > 1.4  # informational only (orbits inflate RUWE)
 d['reliability'] = np.select([d.gold_sample, d.strict_sample | (d.p_dark > 0.5)], ['A_gold', 'B_strict'], 'C_other')
+d['tierB_pdark_only'] = ~d.gold_sample & ~d.strict_sample & (d.p_dark > 0.5)   # in tier B only through p_dark
 d['lum_comp_pref'] = d.p_dark < 0.1          # informational: p_dark is not discriminating for F-G hosts (Segransan+2026)
 d.loc[d.spurious_flag | d.white_dwarf_candidate | (d.dbic_k1_hp < 0), 'reliability'] = 'D_flagged'
 if args.exclude_evolved:
@@ -121,15 +127,19 @@ def deredden(bp_rp, a0):
         x = bp_rp - (kband('BP', x, a0) - kband('RP', x, a0)) * a0
     return x, kband('G', x, a0) * a0
 ext = pd.read_csv('data/extinction_vergely.csv')[['source_id', 'a0_vergely']]
-g = g.merge(ext, on='source_id', how='left'); g['a0_vergely'] = 0.0 if args.no_extinction else g.a0_vergely.fillna(0.0)
+g = g.merge(ext, on='source_id', how='left'); g['a0_vergely'] = 0.0 if args.no_extinction else g.a0_vergely.fillna(0.0) * args.ext_scale
 g['bp_rp0'], g['ag_vergely'] = deredden(g.bp_rp.values, g.a0_vergely.values)
 d = d.merge(g[['source_id', 'a0_vergely', 'bp_rp0', 'ag_vergely']], on='source_id', how='left')
 d['a0_vergely'] = d.a0_vergely.fillna(0.0); d['ag_vergely'] = d.ag_vergely.fillna(0.0); d['bp_rp0'] = d.bp_rp0.fillna(d.bp_rp)
 cal = g.merge(a[['source_id', 'teff_gspphot']], on='source_id')
-cal = cal[(cal.parallax > 10) & cal.teff_gspphot.notna() & cal.bp_rp0.between(0.2, 3.5)]
-edges = np.arange(0.2, 3.55, 0.05); ctr, tmed = [], []
+cal = cal[(cal.parallax > 3) & cal.teff_gspphot.notna() & cal.bp_rp0.between(0.1, 3.5)]
+edges = np.arange(0.1, 3.55, 0.05); ctr, tmed = [], []
 for lo in edges[:-1]:
-    t = cal.teff_gspphot[(cal.bp_rp0 >= lo) & (cal.bp_rp0 < lo + 0.05)].values
+    inb = (cal.bp_rp0 >= lo) & (cal.bp_rp0 < lo + 0.05)
+    # hosts within 100 pc (negligible extinction); for the bluest colours, where these are too few (bp_rp0 < 0.5 mostly),
+    # hosts within 333 pc, whose colours are dereddened with the 3D map
+    t = cal.teff_gspphot[inb & (cal.parallax > 10)].values
+    if len(t) < 8: t = cal.teff_gspphot[inb].values
     if len(t) < 8: continue
     for _ in range(5):
         mu, sd = np.median(t), 1.4826 * np.median(np.abs(t - np.median(t)))
@@ -137,7 +147,10 @@ for lo in edges[:-1]:
     ctr.append(lo + 0.025); tmed.append(np.median(t))
 ctr, tmed = np.array(ctr), np.maximum.accumulate(np.array(tmed)[::-1])[::-1]   # enforce monotonic decrease
 d['teff_color'] = np.interp(d.bp_rp0, ctr, tmed)              # from the dereddened colour
-d['teff_gsp_bad'] = (d.teff_gspphot - d.teff_color).abs() > 500
+TCOL_MAX, BPRP_BLUE = float(tmed.max()), float(ctr.min())   # the relation is flat beyond its bluest bin
+# GSP-Phot is rejected if it differs from the colour temperature by > 500 K, except for hosts bluer than the bluest
+# calibration bin, where the colour relation saturates and a hotter GSP-Phot value is expected
+d['teff_gsp_bad'] = ((d.teff_gspphot - d.teff_color).abs() > 500) & ~((d.bp_rp0 < BPRP_BLUE) & (d.teff_gspphot > d.teff_color))
 d['teff_use'] = np.where(d.teff_gspphot.notna() & ~d.teff_gsp_bad, d.teff_gspphot, d.teff_color)
 def bc_g(t):  # Andrae et al. (2018) G-band bolometric correction
     x = t - 5772.0
@@ -223,6 +236,11 @@ if not args.no_corr:
         if (sid, st) in oc.index and st in CORR_IDX:
             Z[j] = Z[j] @ np.linalg.cholesky(corr_block(oc.loc[(sid, st)], st)).T; d.loc[d.index[j], 'corr_used'] = True
 X = mu[:, None, :] + sd[:, None, :] * Z
+if args.period_model == 'empirical':
+    # P_lit / P_DR4 of the closest known planet for DR4 solutions above 1400 d (validate_known.py, baseline run)
+    _r = np.array(json.load(open('results/validation_summary.json'))['unconditional']['ratio_lit_over_dr4_long'])
+    _lp = d.period.values > 1400
+    X[_lp, :, 3] = d.period.values[_lp, None] * rng.choice(_r, size=(_lp.sum(), N))
 PLX = np.clip(X[..., 0], 1e-3, None)                                             # mas
 A0 = np.clip(X[..., 1], 1e-4, None)                                              # mas (photocentre)
 E = np.clip(X[..., 2], 0, 0.97)
@@ -251,9 +269,11 @@ in_ohz = (Savg <= S_in_opt) & (Savg >= S_out_opt)
 whole_orbit_ohz = (S_peri_ <= S_in_opt) & (Sapo >= S_out_opt)
 is_planet = M2 < 13 * MJ_MS
 
-# Moon stability (Domingos et al. 2006); Hill radius with the semi-major axis (the fit carries the e dependence)
-RH = arel * (M2 / (3 * M1))**(1/3)   # AU; Domingos+06 fits already contain the e_p dependence (no (1-e) factor)
-f_pro = args.acrit_scale * np.clip(0.4895 * (1 - 1.0305 * E), 0, None)
+# Moon stability (Rosario-Franco et al. 2020, prograde, 1e5 yr, 20 moon phases; Domingos et al. 2006 as a variant);
+# Hill radius with the semi-major axis (both fits carry the e_p dependence, no (1-e) factor)
+RH = arel * (M2 / (3 * M1))**(1/3)   # AU
+ACRIT = {'rosario': (0.4061, 1.1257), 'domingos': (0.4895, 1.0305)}[args.acrit_model]
+f_pro = args.acrit_scale * np.clip(ACRIT[0] * (1 - ACRIT[1] * E), 0, None)
 f_ret = np.clip(0.9309 * (1 - 1.0764 * E), 0, None)
 amax_pro = f_pro * RH
 Rp = planet_radius(M2 / MJ_MS) * RJUP
@@ -282,7 +302,7 @@ def q(x, p): return np.nanpercentile(x, p, axis=1)
 out = d[['source_id', 'gaia_candidate_id', 'gaia_confirmed_id', 'known_system', 'origin', 'comments',
          'ra', 'dec', 'l', 'b', 'dist_pc', 'phot_g_mean_mag', 'bp_rp', 'bp_rp0', 'a0_vergely', 'ag_vergely', 'ruwe', 'teff_use', 'm1_use', 'lum_use', 'lum_src',
          'age_flame', 'evolstage_flame', 'teff_gspphot', 'teff_color', 'teff_gsp_bad', 'lum_flame', 'MG', 'period', 'eccentricity', 'ecc_gaia', 'inclination', 'semi_major_axis', 'significance',
-         'eccentricity_error', 'supp', 'lum_comp_pref', 'ecc_fixed', 'm2_dpac', 'm2_dpac_lower', 'm2_dpac_upper', 'mass_flag', 'year_alias', 'scanlaw_alias', 'scanangle_pref', 'dbic_k1_hp', 'reliability', 'gold_sample', 'strict_sample', 'p_dark', 'c_bright', 'm2_dark', 'spurious_flag', 'ruwe_flag', 'ipd_frac_multi_peak', 'p_exo_dpac', 'p_lowmass_dpac']].copy()
+         'eccentricity_error', 'supp', 'lum_comp_pref', 'ecc_fixed', 'm2_dpac', 'm2_dpac_lower', 'm2_dpac_upper', 'mass_flag', 'year_alias', 'scanlaw_alias', 'scanangle_pref', 'dbic_k1_hp', 'reliability', 'gold_sample', 'strict_sample', 'p_dark', 'c_bright', 'm2_dark', 'spurious_flag', 'ruwe_flag', 'ipd_frac_multi_peak', 'p_exo_dpac', 'p_lowmass_dpac', 'tierB_pdark_only']].copy()
 out['sol_type'] = d['solution_type_orb'].values
 out['corr_used'] = d['corr_used'].values
 out['m2_mj'] = med(M2) / MJ_MS; out['m2_mj_lo'] = q(M2, 16) / MJ_MS; out['m2_mj_hi'] = q(M2, 84) / MJ_MS
@@ -307,6 +327,7 @@ hz = out[(out.p_ohz > 0.5) & (out.p_planet > 0.5)].copy()
 hz['p_window_given_hz'] = hz.p_moon_window / hz.p_ohz
 hz['score'] = (hz.p_ohz * (0.5 + 0.5 * hz.p_window_given_hz) * (0.5 + 0.5 * hz.p_whole_orbit_ohz)
                * np.exp(-hz.dist_pc / 100) * np.where(hz.year_alias | hz.scanlaw_alias, 0.5, 1.0)
+               * np.where(hz.period > 1400, 0.5, 1.0)                     # DR4 periods above 1400 d are often wrong
                * hz.reliability.map({'A_gold': 1.0, 'B_strict': 0.7, 'C_other': 0.4, 'D_flagged': 0.1}))
 hz = hz.sort_values('score', ascending=False)
 hz.to_csv(f'{OUT}/hz_targets.csv', index=False)
@@ -371,6 +392,18 @@ summ = {
     'max_teff_tierA': float(hz.teff_use[hz.reliability == 'A_gold'].max()),
     'median_teff_by_tier': hz.groupby('reliability').teff_use.median().to_dict(),
     'n_ohz_dist_gt200_orbital': int(((hz.dist_pc > 200) & (hz.sol_type == 'Orbital')).sum()),
+    'teff_color_max': TCOL_MAX, 'bprp0_bluest_bin': BPRP_BLUE,
+    'n_ohz_teff_gt7200': int((hz.teff_use > 7200).sum()), 'max_teff_hz': float(hz.teff_use.max()),
+    'n_ohz_gsp_gt7200': int((hz.teff_gspphot > 7200).sum()),
+    'n_ohz_tcol_sat': int(((hz.bp_rp0 < BPRP_BLUE) & (hz.teff_use == hz.teff_color)).sum()),
+    'sum_pexo_hz': float(hz.p_exo_dpac.sum()), 'n_pexo_hz': int(hz.p_exo_dpac.notna().sum()),
+    'n_ohz_m2upper_gt80_AB': int(((hz.m2_dpac_upper / MJ_MS > 80) & hz.reliability.isin(['A_gold', 'B_strict'])).sum()),
+    'n_ohz_m2upper_known_AB': int((hz.m2_dpac_upper.notna() & hz.reliability.isin(['A_gold', 'B_strict'])).sum()),
+    'n_ohz_tierB_pdark_only': int((hz.tierB_pdark_only & (hz.reliability == 'B_strict')).sum()),
+    'n_ohz_tierB_pdark_lt05': int(((hz.reliability == 'B_strict') & (hz.p_dark < 0.5)).sum()),
+    'n_ohz_tierB_pdark_only_hot': int((hz.tierB_pdark_only & (hz.reliability == 'B_strict') & (hz.teff_use > 6000)).sum()),
+    'n_ohz_P_gt1400_AB': int(((hz.period > 1400) & hz.reliability.isin(['A_gold', 'B_strict'])).sum()),
+    'acrit_model': args.acrit_model, 'period_model': args.period_model,
     'median_a_edge_rp': float((hz.a_hab_edge_au[np.isfinite(hz.a_hab_edge_au)] * AU / RJUP).median()),
 }
 json.dump(summ, open(f'{OUT}/summary.json', 'w'), indent=1)

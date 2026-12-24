@@ -49,8 +49,12 @@ print('ok')
 # Fig 5: validation against literature orbits
 v=pd.read_csv('results/validation_known.csv')
 fig,axs=plt.subplots(1,3,figsize=(7.1,2.4),dpi=300)
-ax=axs[0]; ax.scatter(v.pl_orbper,v.period,s=12,c='#257de0',edgecolors='white',linewidths=0.5)
-lim=[v[['pl_orbper','period']].min().min()*0.8,v[['pl_orbper','period']].max().max()*1.2]; ax.plot(lim,lim,color=TXT2,lw=1)
+# panel (a): every DR4 solution with p_planet > 0.5 on an archive host, against its closest known planet below 13 MJ
+u=pd.read_csv('results/validation_unconditional.csv'); um=u.pdiff<0.1
+ax=axs[0]; ax.scatter(u.pl_orbper[um],u.period[um],s=12,c='#257de0',edgecolors='white',linewidths=0.5,label='Within 10%')
+ax.scatter(u.pl_orbper[~um],u.period[~um],s=14,facecolors='none',edgecolors='#f47230',linewidths=0.8,label='Differs by $>$10%')
+lim=[u[['pl_orbper','period']].min().min()*0.8,u[['pl_orbper','period']].max().max()*1.2]; ax.plot(lim,lim,color=TXT2,lw=1)
+ax.axhline(1400,color=TXT2,lw=0.8,ls=':'); ax.legend(frameon=False,fontsize=6,loc='lower right')
 ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(lim); ax.set_ylim(lim); ax.set_xlabel('Literature period [d]'); ax.set_ylabel('DR4 period [d]')
 ax=axs[1]; ax.scatter(v.pl_orbeccen,v.ecc_dr4,s=12,c='#257de0',edgecolors='white',linewidths=0.5)
 ax.plot([0,1],[0,1],color=TXT2,lw=1); ax.set_xlim(0,1); ax.set_ylim(0,1); ax.set_xlabel('Literature eccentricity'); ax.set_ylabel('DR4 eccentricity')

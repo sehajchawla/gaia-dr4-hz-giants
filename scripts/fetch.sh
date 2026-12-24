@@ -32,3 +32,6 @@ $T "SELECT r.* FROM gaiadr4.rv_constrained_multiple_systems AS r" data/rv_constr
 # scripts/archival_rv.py and scripts/wide_companions.py on their first run
 python3 scripts/extinction.py
 # data/harpsn_sozzetti2026.csv is transcribed by hand from Table A.1 of Sozzetti et al. (2026)
+# RVS statistics, acceleration solutions and the RVS control sample (batched by source_id; see the script)
+python3 scripts/fetch_rvs.py
+# epoch astrometry of the HZ planets is fetched by scripts/epoch_refit.py and scripts/alias_window.py on their first run

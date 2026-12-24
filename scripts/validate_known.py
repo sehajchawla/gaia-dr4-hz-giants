@@ -18,6 +18,10 @@ for lo, hi in [(0, 1000), (1000, 1400), (1400, 1e9)]:
     b = u[(u.period >= lo) & (u.period < hi)]
     UNC['bins'][f'{lo}-{int(min(hi, 99999))}'] = dict(n=int(len(b)), n_within10=int((b.pdiff < 0.1).sum()),
                                                        n_lit_longer=int((b.pl_orbper > 1.1 * b.period).sum()))
+# empirical period model for DR4 periods above 1400 d (analysis.py --period-model empirical): P_lit / P_DR4 of the closest
+# known planet below 13 MJ, for every such solution on an archive host
+u[['source_id', 'gaia_candidate_id', 'known_system', 'pl_name', 'period', 'pl_orbper', 'pdiff', 'p_ohz']].to_csv('results/validation_unconditional.csv', index=False)
+UNC['ratio_lit_over_dr4_long'] = sorted(float(x) for x in (u.pl_orbper / u.period)[u.period >= 1400])
 mis = u[(u.pdiff >= 0.1) & (u.p_ohz > 0.5)]
 UNC['hz_unmatched'] = [dict(name=n, P_dr4=float(a), P_lit=float(b_), lit_mass=float(c_) if pd.notna(c_) else None)
                        for n, a, b_, c_ in zip(mis.known_system, mis.period, mis.pl_orbper, mis.pl_bmassj)]

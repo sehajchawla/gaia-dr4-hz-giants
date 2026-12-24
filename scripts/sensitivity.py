@@ -11,10 +11,12 @@ V = [('baseline', []),
      ('frg_270', ['--frg', '270']), ('frg_320', ['--frg', '320']),
      ('moone_0.01', ['--moon-e', '0.01']), ('moone_0.0001', ['--moon-e', '0.0001']),
      ('moonk2q_low', ['--moon-k2q', '0.0003']), ('moonk2q_high', ['--moon-k2q', '0.03'])]
-# moon-stability limit rescaled by the median N-body/Domingos ratio from scripts/nbody_extended.py; the N-body edge is
-# taken midway between the last stable and the first unstable grid point
-_r = pd.read_csv('results/nbody_moons.csv')
-V.append(('acrit_nbody', ['--acrit-scale', f'{(0.5 * (_r.moon_edge_nbody + _r.moon_first_unstable) / _r.moon_edge_domingos).median():.3f}']))
+# alternative moon-stability limit, empirical long periods, doubled extinction, inserted in their groups
+def _ins(after, item):
+    V.insert([k for k, _ in V].index(after) + 1, item)
+_ins('no_extinction', ('ext_x2', ['--ext-scale', '2']))
+_ins('ecc_rvknown', ('period_empirical', ['--period-model', 'empirical']))
+_ins('moonk2q_high', ('acrit_domingos', ['--acrit-model', 'domingos']))
 V.append(('seed2', ['--seed', '2']))
 rows = []
 for tag, extra in V:
