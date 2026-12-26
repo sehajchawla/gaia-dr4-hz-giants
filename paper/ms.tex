@@ -200,7 +200,7 @@ For the rest of this subsection we use the \Nval\ matched pairs, \valNhz\ of whi
 The eccentricities agree less well. The DR4 value is the larger in \valNEhigh\ of the \Nval\ cases (two-sided sign test $p=\valSignP$; one-sided $p=\valSignPone$; Wilcoxon signed-rank $p=\valWilcoxP$). The median difference, DR4 minus literature, is \valdE, with a bootstrap 95\% interval of \valBiasLo\ to \valBiasHi. The mean difference is \valMeanDE\ and the median absolute difference is \valAbsDE. Eccentricities fitted to noisy data are biased high because $e$ cannot be negative \citep{Lucy1971, Zakamska2011}, and the bias grows with the measurement error. The offset we find is in that direction and marginally significant. These known planets orbit bright stars and are better measured than most of the HZ sample, for which the bias is probably larger.
 
 \begin{figure*}
-\plotone{../figures/fig1_validation.png}
+\plotone{../figures/fig1_validation.pdf}
 \caption{DR4 orbits compared with literature values. (a) Period for all \valNall\ DR4 solutions with $p_{\rm planet}>0.5$ around hosts of known planets, against the closest literature planet below $13\,\Mj$; filled points agree within 10\%, and the dotted line marks 1400\,d. (b) Eccentricity and (c) mass for the \Nval\ matched pairs; in panel (c), filled points have archive true masses and open points have archive $M\sin i$. Solid lines show equality.}
 \label{fig:validation}
 \end{figure*}
@@ -247,8 +247,8 @@ The median HZ candidate has a mass of \medMhz\,$\Mj$ and a fitted eccentricity o
 The planets are concentrated toward the outer, low-insolation part of the HZ (Figure~\ref{fig:hz}), as expected for a survey whose sensitivity increases with orbital separation. The outer 40\% of the optimistic HZ, measured in $\log\langle S\rangle$, holds \NouterHZ\ of them. Only \Ncool\ orbit stars cooler than 4500\,K, because a planet in the HZ of an M dwarf has a short period and a small astrometric signal.
 
 \begin{figure}
-\plotone{../figures/fig2_hz_insolation.png}
-\caption{Host effective temperature against orbit-averaged insolation for all astrometric DR4 companions with $p_{\rm planet}>0.5$ (gray) and for the HZ sample, colored and shaped by tier. The dark and light bands are the conservative and optimistic HZ of \citet{Kopparapu2014}. Insolation decreases to the right.}
+\plotone{../figures/fig2_hz_insolation.pdf}
+\caption{Host effective temperature against orbit-averaged insolation for all \NplAll\ astrometric DR4 companions with $p_{\rm planet}>0.5$ (gray) and for the HZ sample, colored and shaped by tier (\NA\ in tier A, \NB\ in B, \NC\ in C and \ND\ in D). The dark and light bands are the conservative and optimistic HZ of \citet{Kopparapu2014}. Insolation decreases to the right.}
 \label{fig:hz}
 \end{figure}
 
@@ -286,7 +286,7 @@ The stars whose HZ reaches 800\,d are mostly F stars: weighted by their contribu
 For completeness, the rate averaged over all HZ periods and host types is $\eta=\etaCorr$\% (\etaPlo--\etaPhi\%), but it is a lower limit set by the short-period deficit. The variants we tried, which cover mass bins, mass functions, tiers A and B alone, \texttt{Orbital} solutions alone and $P<1400$\,d, give \etaAllLo--\etaAllHi\%. For F and G hosts together the rate is \etaFG\% (\etaFGlo--\etaFGhi\%), and \NdetGevol\ of the G-star detections orbit hosts that FLAME classifies as evolved, whose HZ lies at long periods.
 
 \begin{figure}
-\plotone{../figures/fig6_completeness.png}
+\plotone{../figures/fig6_completeness.pdf}
 \caption{Mean completeness of our detection model over the parent sample in the plane of companion mass and orbital period (shading and contours), with the \NdetParent\ HZ candidates counted in the occurrence rate (points). The dotted lines separate the period ranges of Section~\ref{sec:occ}; no detections are counted above 2000\,d.}
 \label{fig:compl}
 \end{figure}
@@ -302,8 +302,8 @@ Tidal migration does not limit the moon masses of most of these planets. Equatio
 We tested the \citet{RosarioFranco2020} limit with integrations of test moons around the \Nmoonsim\ highest-ranked planets (Appendix~\ref{app:moonnbody}). Averaged over the \Nmoonphase\ sets of starting phases, the stability edge lies at a median of \moonEdgeRatio\ times the fitted value (\moonEdgeRatioLo--\moonEdgeRatioHi\ for individual planets) and \moonEdgeRatioDom\ times the \citet{Domingos2006} value. Taking for each planet the smallest edge over the sets of phases, which is closer to the definition of the fit, the median ratio is \moonMinRatio\ (\moonMinRatioLo--\moonMinRatioHi). Our integrations are therefore consistent with the \citet{RosarioFranco2020} fit, and we do not rescale it. The choice of limit matters little for the moon windows: with the larger \citet{Domingos2006} limit their number rises only from \Nwindow\ to \NwinDom, because $a_{\rm heat}$ lies far inside $a_{\rm crit}$ for all but the most eccentric planets.
 
 \begin{figure}
-\plotone{../figures/fig3_moon_stability.png}
-\caption{Prograde moon stability limit $a_{\rm crit}$, in planetary radii, against planet eccentricity for the HZ sample, colored and shaped by tier. The dotted line marks Callisto's orbit around Jupiter. The \citet{RosarioFranco2020} fit used for $a_{\rm crit}$ is extrapolated for $e>0.5$.}
+\plotone{../figures/fig3_moon_stability.pdf}
+\caption{Prograde moon stability limit $a_{\rm crit}$, in planetary radii, against planet eccentricity for the HZ sample, colored and shaped by tier. The dotted line marks Callisto's orbit around Jupiter (26\,$R_{\rm J}$). The \citet{RosarioFranco2020} fit used for $a_{\rm crit}$ is extrapolated for $e>0.5$.}
 \label{fig:moons}
 \end{figure}
 
@@ -320,8 +320,8 @@ This expectation is set by the low-eccentricity tail of the prior, because the i
 The mass ratio matters as much as the eccentricity. Among the planets with $e<0.2$, the mean $f_{\rm Troj}$ is \trojMuFOne\ for the \trojMuNOne\ with $\mu<0.004$, \trojMuFTwo\ for the \trojMuNTwo\ with $0.004\le\mu<0.008$, \trojMuFThree\ for the \trojMuNThree\ with $0.008\le\mu<0.012$ and \trojMuFFour\ for the \trojMuNFour\ with larger $\mu$. An RV minimum mass would understate $\mu$ and hence overstate Trojan stability.
 
 \begin{figure}
-\plotone{../figures/fig4_trojan_nbody.png}
-\caption{Fraction of Trojan test particles that remain co-orbital for $10^4$ orbits against the planet's DR4 eccentricity. Each point is one HZ candidate, colored and shaped by tier. With 18 particles per system the fraction takes discrete values; the points are shifted vertically by up to 0.012 to show how many coincide, most of them at zero. Horizontal bars give the mean in each eccentricity bin of Section~\ref{sec:trojans} ($e<0.1$, 0.1--0.2, 0.2--0.3 and $\ge0.3$). A system is called Trojan-stable if the fraction is at least 0.5.}
+\plotone{../figures/fig4_trojan_nbody.pdf}
+\caption{Fraction $f_{\rm Troj}$ of the 18 Trojan test particles, started at $L_4$ and $L_5$, that remain co-orbital for $10^4$ orbits, against the planet's DR4 eccentricity. Each point is one HZ candidate, colored and shaped by tier. With 18 particles per system the fraction takes discrete values; the points are shifted vertically by up to 0.012 to show how many coincide, most of them at zero. Thick black bars give the mean in each eccentricity bin of Section~\ref{sec:trojans} ($e<0.1$, 0.1--0.2, 0.2--0.3 and $\ge0.3$), placed at the bin center, and the error bars its standard error. A system is called Trojan-stable if the fraction is at least 0.5.}
 \label{fig:trojan}
 \end{figure}
 
@@ -346,8 +346,8 @@ Across the HZ sample the median $K$ is \medKplanet\,m\,s$^{-1}$ and the smallest
 The median angular semimajor axis is \medThetaA\,mas and the median reflected-light contrast is $\medContrast$. The moon stability limit subtends a median of \medThetaMoon\,mas and up to \maxThetaMoon\,mas. A $10\,\Me$ Trojan would displace the planet from the position predicted by the reflex orbit by a median of \medTrojOff\,mas (at most \maxTrojOff\,mas), beyond the reach of any planned imaging facility. Only \NearName\,b, which is in tier D (Section~\ref{sec:validation}), lies within the 12\,pc at which HWO could detect lunar eclipses \citep{Limbach2026}, although Saturn-like rings may be detectable in reflected light out to 100\,pc \citep{Hopper2026}.
 
 \begin{figure}
-\plotone{../figures/fig5_distance_mass.png}
-\caption{Median companion mass $M_2$ against distance for the HZ sample, colored and shaped by tier. Each number from 1 to 10 gives the rank in Table~\ref{tab:top} of the point at its lower left.}
+\plotone{../figures/fig5_distance_mass.pdf}
+\caption{Median companion mass $M_2$ against distance for the HZ sample, colored and shaped by tier. The ten highest-ranked tier A and B candidates are circled and labeled with their rank in Table~\ref{tab:top}.}
 \label{fig:dist}
 \end{figure}
 
