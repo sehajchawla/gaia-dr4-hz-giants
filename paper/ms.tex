@@ -173,24 +173,24 @@ Because the injected periods are log-uniform across each HZ, the model also pred
 
 This model takes no account of the solutions that are lost between the astrometric time series and the published catalog. We therefore calibrated it on known planets. We took the RV giants from the NASA Exoplanet Archive with $M\sin i$ of 1--13\,$\Mj$, measured periods of 100--2000\,d and distances below 100\,pc, and predicted with the same criterion which of them DR4 should detect, using $M\sin i$ (so that $a_0$ is a lower limit) and the median $\rho$ of the planet's period bin. A predicted planet counts as recovered if a DR4 solution of its host outside tier D, with a significance of at least \thrSig, has a period within 15\% of the literature value, whatever its mass (a looser tolerance than the 10\% of Section~\ref{sec:orbits}, so that a modest period error does not count as a non-detection). We divide $\eta$ by this recovery efficiency, using for $\Gamma$ at 800--2000\,d only the known planets in that range, and propagate the Poisson uncertainty of $N_{\rm obs}$ and the binomial uncertainty of the efficiency by Monte Carlo.
 
-\begin{deluxetable}{lp{5.2cm}c}
+\begin{deluxetable}{llc}
 \tablecaption{Main quantities and terms used in this paper.\label{tab:notation}}
 \tablehead{\colhead{Symbol} & \colhead{Meaning} & \colhead{Section}}
 \startdata
-$a_0$ & Semimajor axis of the photocenter orbit & \ref{sec:dr4} \\
-$p_{\rm dark}$ & DPAC probability that the companion is dark & \ref{sec:vetting} \\
-$P_{\rm exo}$ & DPAC probability of a dark companion below $20\,\Mj$ & \ref{sec:vetting} \\
-Tiers A--D & Reliability of the DR4 solution as the orbit of a dark companion & \ref{sec:vetting} \\
-$p_{\rm planet}$ & Fraction of Monte Carlo samples with $M_2<13\,\Mj$ & \ref{sec:mass} \\
-$p_{\rm OHZ}$, $p_{\rm CHZ}$ & Fraction of samples below $13\,\Mj$ and in the optimistic or conservative HZ & \ref{sec:hz} \\
-HZ candidate & $p_{\rm planet}>0.5$ and $p_{\rm OHZ}>0.5$ & \ref{sec:hz} \\
-$p_{\rm whole}$ & Probability that the whole orbit stays in the optimistic HZ & \ref{sec:hz} \\
-$a_{\rm crit}$ & Outer limit of stable prograde moon orbits & \ref{sec:moons} \\
-$a_{\rm heat}$ & Inner (habitable) edge of the circumplanetary HZ & \ref{sec:moons} \\
-$p_{\rm win}$ & Probability of being in the optimistic HZ with $a_{\rm heat}<a_{\rm crit}$ (a moon window) & \ref{sec:moons} \\
-$f_{\rm Troj}$ & Fraction of Trojan test particles that stay co-orbital & \ref{sec:nbody} \\
-$\eta$, $\Gamma$ & Occurrence per star, and per unit $\ln P$ per 100 stars & \ref{sec:occ_method} \\
-New / known & Whether the DR4 catalog names a known planetary system for the host & \ref{sec:orbits} \\
+$a_0$ & \parbox[t]{5.2cm}{Semimajor axis of the photocenter orbit} & \ref{sec:dr4}  \\
+$p_{\rm dark}$ & \parbox[t]{5.2cm}{DPAC probability that the companion is dark} & \ref{sec:vetting}  \\
+$P_{\rm exo}$ & \parbox[t]{5.2cm}{DPAC probability of a dark companion below $20\,\Mj$} & \ref{sec:vetting}  \\
+Tiers A--D & \parbox[t]{5.2cm}{Reliability of the DR4 solution as the orbit of a dark companion} & \ref{sec:vetting}  \\
+$p_{\rm planet}$ & \parbox[t]{5.2cm}{Fraction of Monte Carlo samples with $M_2<13\,\Mj$} & \ref{sec:mass}  \\
+$p_{\rm OHZ}$, $p_{\rm CHZ}$ & \parbox[t]{5.2cm}{Fraction of samples below $13\,\Mj$ and in the optimistic or conservative HZ} & \ref{sec:hz}  \\
+HZ candidate & \parbox[t]{5.2cm}{$p_{\rm planet}>0.5$ and $p_{\rm OHZ}>0.5$} & \ref{sec:hz}  \\
+$p_{\rm whole}$ & \parbox[t]{5.2cm}{Probability that the whole orbit stays in the optimistic HZ} & \ref{sec:hz}  \\
+$a_{\rm crit}$ & \parbox[t]{5.2cm}{Outer limit of stable prograde moon orbits} & \ref{sec:moons}  \\
+$a_{\rm heat}$ & \parbox[t]{5.2cm}{Inner (habitable) edge of the circumplanetary HZ} & \ref{sec:moons}  \\
+$p_{\rm win}$ & \parbox[t]{5.2cm}{Probability of being in the optimistic HZ with $a_{\rm heat}<a_{\rm crit}$ (a moon window)} & \ref{sec:moons}  \\
+$f_{\rm Troj}$ & \parbox[t]{5.2cm}{Fraction of Trojan test particles that stay co-orbital} & \ref{sec:nbody}  \\
+$\eta$, $\Gamma$ & \parbox[t]{5.2cm}{Occurrence per star, and per unit $\ln P$ per 100 stars} & \ref{sec:occ_method}  \\
+New / known & \parbox[t]{5.2cm}{Whether the DR4 catalog names a known planetary system for the host} & \ref{sec:orbits}  \\
 \enddata
 \end{deluxetable}
 
