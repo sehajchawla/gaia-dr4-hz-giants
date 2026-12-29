@@ -1,4 +1,4 @@
-# Habitable-zone giant planets with true masses from Gaia DR4: exomoon and Trojan targets
+# Habitable-zone giant-planet candidates with astrometric masses from Gaia DR4: exomoon and Trojan targets
 
 Manuscript (AASTeX): `paper/ms.tex` → `paper/ms.pdf`. Every number derived from our results that the text
 quotes is a macro in `paper/numbers.tex`, written by `scripts/make_numbers.py` from the files in `results/` (literature values
@@ -53,8 +53,8 @@ The machine-readable table `results/table_mrt.txt` (AAS MRT format, with a byte-
 
 ## Citation and archive
 
-Author: Sehaj Hitesh Chawla (ORCID 0009-0009-6806-8566), Independent Researcher, Chicago, IL, USA.
+Authors: Sehaj Hitesh Chawla (ORCID 0009-0009-6806-8566), Independent Researcher, Chicago, IL, USA; Dwaipayan Dubey (ORCID 0000-0002-7033-209X), Universitäts-Sternwarte, LMU München, and Exzellenzcluster Origins, Garching, Germany.
 License: MIT. Citation metadata are in `CITATION.cff` and `.zenodo.json`. Zenodo DOI: to be added on release v1.0.0.
 
-Literature last checked on 23 Dec 2026 (arXiv, GitHub, journals); related DR4 work is cited in the paper. Re-check arXiv
+Literature last checked on 26 Dec 2026 (arXiv, GitHub, journals); related DR4 work is cited in the paper. Re-check arXiv
 astro-ph.EP before submission.

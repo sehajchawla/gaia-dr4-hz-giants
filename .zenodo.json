@@ -1,9 +1,10 @@
 {
-  "title": "Habitable-zone giant planets with true masses from Gaia DR4: targets for exomoon and Trojan searches (code and catalog)",
+  "title": "Habitable-zone giant-planet candidates with astrometric masses from Gaia DR4: targets for exomoon and Trojan searches (code and catalog)",
   "upload_type": "software",
   "description": "<p>Scripts, retrieved inputs and outputs for a census of habitable-zone giant planets in the Gaia DR4 exoplanet candidate catalogue. For every candidate with an astrometric orbit the code estimates, by Monte Carlo over the DR4 orbital errors and their correlations, the probability that the companion is a planet in the habitable zone; computes moon-stability, tidal-heating and moon-mass limits; tests the survival of Trojan companions with N-body integrations; compares the DR4 orbits with the literature, with DR4 RV-constrained solutions and with archival HARPS radial velocities; and derives a completeness-corrected occurrence rate. <code>run_all.sh</code> reproduces every table, figure and number in the paper from the archived inputs.</p>",
   "creators": [
-    {"name": "Chawla, Sehaj Hitesh", "affiliation": "Independent Researcher", "orcid": "0009-0009-6806-8566"}
+    {"name": "Chawla, Sehaj Hitesh", "affiliation": "Independent Researcher", "orcid": "0009-0009-6806-8566"},
+    {"name": "Dubey, Dwaipayan", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0000-0002-7033-209X"}
   ],
   "license": "MIT",
   "keywords": ["exoplanets", "exomoons", "Trojan planets", "habitable zone", "astrometry", "Gaia DR4", "N-body"],
