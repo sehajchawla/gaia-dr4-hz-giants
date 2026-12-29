@@ -2,6 +2,14 @@ cff-version: 1.2.0
 message: "If you use this code or catalog, please cite the paper: Chawla, S. H. and Dubey, D., Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4: Targets for Exomoon and Trojan Searches."
 title: "Code and catalog for: Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4: Targets for Exomoon and Trojan Searches"
 version: v1.0.0
+doi: 10.5281/zenodo.25757462
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25757461
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.25757462
+    description: "Version v1.0.0"
 license: MIT
 repository-code: "https://github.com/sehajchawla/gaia-dr4-hz-giants"
 authors:

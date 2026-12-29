@@ -54,7 +54,7 @@ The machine-readable table `results/table_mrt.txt` (AAS MRT format, with a byte-
 ## Citation and archive
 
 Authors: Sehaj Hitesh Chawla (ORCID 0009-0009-6806-8566), Independent Researcher, Chicago, IL, USA; Dwaipayan Dubey (ORCID 0000-0002-7033-209X), Universitäts-Sternwarte, LMU München, and Exzellenzcluster Origins, Garching, Germany.
-License: MIT. Citation metadata are in `CITATION.cff` and `.zenodo.json`. Zenodo DOI: to be added on release v1.0.0.
+License: MIT. Citation metadata are in `CITATION.cff` and `.zenodo.json`. Archived on Zenodo: v1.0.0, doi:10.5281/zenodo.25757462 (all versions: doi:10.5281/zenodo.25757461).
 
 Literature last checked on 26 Dec 2026 (arXiv, GitHub, journals); related DR4 work is cited in the paper. Re-check arXiv
 astro-ph.EP before submission.
