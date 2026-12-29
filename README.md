@@ -1,5 +1,7 @@
 # Habitable-zone giant-planet candidates with astrometric masses from Gaia DR4: exomoon and Trojan targets
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25757461.svg)](https://doi.org/10.5281/zenodo.25757461)
+
 Manuscript (AASTeX): `paper/ms.tex` → `paper/ms.pdf`. Every number derived from our results that the text
 quotes is a macro in `paper/numbers.tex`, written by `scripts/make_numbers.py` from the files in `results/` (literature values
 and fixed model parameters are typed in the text). The tables
