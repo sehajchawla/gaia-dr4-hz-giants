@@ -341,8 +341,8 @@ for c, n, un, desc, fmt in MRT:
     tab[n].description = desc
     if fmt: tab[n].format = fmt
 tab.meta['comments'] = []
-tab.meta['title'] = 'Gaia DR4 planet candidates: habitable-zone probabilities, moon and Trojan metrics'
-tab.meta['authors'] = 'Chawla S.'
+tab.meta['title'] = 'Habitable-zone giant-planet candidates with astrometric masses from Gaia DR4: targets for exomoon and Trojan searches'
+tab.meta['authors'] = 'Chawla S.H., Dubey D.'
 tab.write('results/table_mrt.txt', format='ascii.mrt', overwrite=True)
 txt = open('results/table_mrt.txt').read().replace('Title:', 'Title: ' + tab.meta['title'], 1).replace('Authors:', 'Authors: ' + tab.meta['authors'], 1)
 txt = txt.replace('Table:', 'Table: Gaia DR4 planet candidates with p_planet > 0.5, ranked HZ sample first', 1)

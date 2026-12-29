@@ -1,5 +1,5 @@
-Title: Gaia DR4 planet candidates: habitable-zone probabilities, moon and Trojan metrics
-Authors: Chawla S.
+Title: Habitable-zone giant-planet candidates with astrometric masses from Gaia DR4: targets for exomoon and Trojan searches
+Authors: Chawla S.H., Dubey D.
 Table: Gaia DR4 planet candidates with p_planet > 0.5, ranked HZ sample first
 ================================================================================
 Byte-by-byte Description of file: table.dat
