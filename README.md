@@ -1,6 +1,9 @@
 # Habitable-zone giant-planet candidates with astrometric masses from Gaia DR4: exomoon and Trojan targets
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.47295-b31b1b.svg)](https://arxiv.org/abs/2612.47295)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25757461.svg)](https://doi.org/10.5281/zenodo.25757461)
+
+Paper: Chawla & Dubey (2026), [arXiv:2612.47295](https://arxiv.org/abs/2612.47295), submitted to AJ.
 
 Manuscript (AASTeX): `paper/ms.tex` → `paper/ms.pdf`. Every number derived from our results that the text
 quotes is a macro in `paper/numbers.tex`, written by `scripts/make_numbers.py` from the files in `results/` (literature values
@@ -58,5 +61,31 @@ The machine-readable table `results/table_mrt.txt` (AAS MRT format, with a byte-
 Authors: Sehaj Hitesh Chawla (ORCID 0009-0009-6806-8566), Independent Researcher, Chicago, IL, USA; Dwaipayan Dubey (ORCID 0000-0002-7033-209X), Universitäts-Sternwarte, LMU München, and Exzellenzcluster Origins, Garching, Germany.
 License: MIT. Citation metadata are in `CITATION.cff` and `.zenodo.json`. Archived on Zenodo: v1.0.0, doi:10.5281/zenodo.25757462 (all versions: doi:10.5281/zenodo.25757461).
 
-Literature last checked on 26 Dec 2026 (arXiv, GitHub, journals); related DR4 work is cited in the paper. Re-check arXiv
-astro-ph.EP before submission.
+If you use this code or catalog, please cite the paper and, for the code or catalog itself, the Zenodo archive:
+
+```bibtex
+@ARTICLE{Chawla2026,
+       author = {{Chawla}, Sehaj Hitesh and {Dubey}, Dwaipayan},
+        title = "{Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4: Targets for Exomoon and Trojan Searches}",
+      journal = {arXiv e-prints},
+         year = 2026,
+        month = dec,
+          eid = {arXiv:2612.47295},
+          doi = {10.48550/arXiv.2612.47295},
+archivePrefix = {arXiv},
+       eprint = {2612.47295},
+ primaryClass = {astro-ph.EP},
+         note = {Submitted to AJ}
+}
+
+@SOFTWARE{Chawla2026code,
+       author = {{Chawla}, Sehaj Hitesh and {Dubey}, Dwaipayan},
+        title = "{Code and catalog for: Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4}",
+         year = 2026,
+    publisher = {Zenodo},
+      version = {v1.0.0},
+          doi = {10.5281/zenodo.25757462}
+}
+```
+
+Literature last checked on 31 Dec 2026 (arXiv, GitHub, journals); related DR4 work is cited in the paper.

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code or catalog, please cite the paper: Chawla, S. H. and Dubey, D., Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4: Targets for Exomoon and Trojan Searches."
+message: "If you use this code or catalog, please cite the paper: Chawla, S. H. and Dubey, D. 2026, Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4: Targets for Exomoon and Trojan Searches, arXiv:2612.47295."
 title: "Code and catalog for: Habitable-zone Giant-planet Candidates with Astrometric Masses from Gaia DR4: Targets for Exomoon and Trojan Searches"
 version: v1.0.0
 doi: 10.5281/zenodo.25757462
@@ -39,4 +39,11 @@ preferred-citation:
       given-names: Dwaipayan
       orcid: "https://orcid.org/0000-0002-7033-209X"
   year: 2026
-  notes: "Submitted; identifier to be added once posted."
+  month: 12
+  doi: 10.48550/arXiv.2612.47295
+  url: "https://arxiv.org/abs/2612.47295"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.47295"
+      description: "arXiv identifier"
+  notes: "Submitted to AJ."
